@@ -30,8 +30,8 @@
     <div class="border-2 border-slate-900 p-4 mb-4">
         <div class="flex items-start justify-between border-b-2 border-slate-900 pb-3 mb-3">
             <div>
-                <h1 class="text-xl font-extrabold tracking-tight uppercase">{{ $report->company->name }}</h1>
-                <p class="text-[11px] text-slate-600 max-w-lg mt-0.5">{{ $report->company->report_header_info ?? $report->company->address }}</p>
+                <h1 class="text-xl font-extrabold tracking-tight uppercase">{{ $report->company->legal_name ?: $report->company->name }}</h1>
+                <p class="text-[11px] text-slate-600 max-w-lg mt-0.5">{{ $report->company->report_header_info ?? ($report->company->certification_info ? $report->company->certification_info . ' | ' . $report->company->website : $report->company->address) }}</p>
                 <p class="text-[10px] text-slate-500">Phone: {{ $report->company->phone ?? '—' }} | Email: {{ $report->company->email ?? '—' }}</p>
             </div>
             <div class="text-right">

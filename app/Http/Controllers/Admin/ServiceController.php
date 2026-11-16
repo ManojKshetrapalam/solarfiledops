@@ -106,19 +106,19 @@ class ServiceController extends Controller
 
             $parts = [
                 [
+                    'type' => $commType,
+                    'engineer_id' => $validated['commissioning_engineer_id'],
+                    'label' => 'Part 1: PCU & Commissioning',
+                ],
+                [
                     'type' => $structType,
                     'engineer_id' => $validated['structure_engineer_id'],
-                    'label' => 'Part 1: Structure & Module Mounting',
+                    'label' => 'Part 2: System Installation & Commissioning',
                 ],
                 [
                     'type' => $elecType,
                     'engineer_id' => $validated['electrical_engineer_id'],
-                    'label' => 'Part 2: Electrical & Cabling',
-                ],
-                [
-                    'type' => $commType,
-                    'engineer_id' => $validated['commissioning_engineer_id'],
-                    'label' => 'Part 3: Inverter (PCU) & Commissioning',
+                    'label' => 'Part 3: Electrical & Commissioning',
                 ],
             ];
 

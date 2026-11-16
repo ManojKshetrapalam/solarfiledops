@@ -56,9 +56,10 @@
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
                     <tr class="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
-                        <th class="py-3.5 px-4">Report Number</th>
+                        <th class="py-3.5 px-4">Report / Job No.</th>
+                        <th class="py-3.5 px-4">Report Type</th>
                         <th class="py-3.5 px-4">Customer & Site</th>
-                        <th class="py-3.5 px-4">Entity</th>
+                        <th class="py-3.5 px-4">Company</th>
                         <th class="py-3.5 px-4">Engineer</th>
                         <th class="py-3.5 px-4">Submission Date</th>
                         <th class="py-3.5 px-4">Status</th>
@@ -69,10 +70,19 @@
                     @forelse($reports as $rep)
                         <tr class="hover:bg-slate-50/60 transition-colors">
                             <td class="py-3 px-4">
-                                <a href="{{ route('admin.reports.show', $rep->id) }}" class="font-bold text-slate-900 hover:text-amber-600 text-sm block">
+                                <a href="{{ route('admin.reports.show', $rep->id) }}" class="font-mono font-bold text-slate-900 hover:text-amber-600 text-sm block">
                                     {{ $rep->report_number }}
                                 </a>
-                                <span class="text-slate-400 text-[11px]">{{ $rep->service ? 'Job: ' . $rep->service->service_number : ($rep->template?->name ?? 'Standalone Report') }}</span>
+                                @if($rep->service)
+                                    <span class="text-slate-500 font-mono font-medium text-[11px] block">Job: #{{ $rep->service->service_number }}</span>
+                                @else
+                                    <span class="text-slate-400 text-[11px] block">Standalone Entry</span>
+                                @endif
+                            </td>
+                            <td class="py-3 px-4">
+                                <span class="px-2.5 py-1 rounded-md text-[11px] font-bold border {{ $rep->type_badge_class }} inline-block">
+                                    {{ $rep->type_display_name }}
+                                </span>
                             </td>
                             <td class="py-3 px-4">
                                 <p class="font-bold text-slate-800">{{ $rep->customer?->name ?? 'Internal / Operations' }}</p>

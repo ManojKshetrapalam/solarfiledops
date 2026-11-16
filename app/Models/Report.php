@@ -126,4 +126,24 @@ class Report extends Model
             default => 'bg-slate-100 text-slate-700 border-slate-200',
         };
     }
+
+    public function getTypeBadgeClassAttribute(): string
+    {
+        $slug = $this->template?->slug;
+        return match ($slug) {
+            'installation_commissioning' => 'bg-emerald-50 text-emerald-800 border-emerald-300',
+            'installation_structure' => 'bg-blue-50 text-blue-800 border-blue-300',
+            'installation_electrical' => 'bg-amber-50 text-amber-800 border-amber-300',
+            'daily_work_report' => 'bg-purple-50 text-purple-800 border-purple-300',
+            'site_inspection' => 'bg-sky-50 text-sky-800 border-sky-300',
+            'complaint_attending' => 'bg-rose-50 text-rose-800 border-rose-300',
+            'customer_feedback' => 'bg-teal-50 text-teal-800 border-teal-300',
+            default => 'bg-indigo-50 text-indigo-800 border-indigo-300',
+        };
+    }
+
+    public function getTypeDisplayNameAttribute(): string
+    {
+        return $this->template?->name ?? 'Service Report';
+    }
 }

@@ -30,9 +30,10 @@
     <!-- Official Document Header -->
     <div class="border-2 border-slate-900 p-3 mb-3 text-center relative">
         <div class="absolute top-3 right-3 text-right text-[10px]">
-            <p class="font-mono font-bold text-xs">NO: {{ $report->report_number }}</p>
             @if($report->service)
-                <p class="text-slate-500">JOB: #{{ $report->service->service_number }}</p>
+                <p class="font-mono font-bold text-xs">JOB: #{{ $report->service->service_number }}</p>
+            @else
+                <p class="font-mono font-bold text-xs">NO: {{ $report->report_number }}</p>
             @endif
         </div>
 

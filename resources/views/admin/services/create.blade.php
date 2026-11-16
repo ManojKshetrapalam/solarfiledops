@@ -179,18 +179,36 @@
                     </div>
                 </div>
 
-                <!-- 3 Technician Selectors -->
+                <!-- 3 Technician Selectors (Part 1 PCU, Part 2 System, Part 3 Electrical) -->
                 <div class="space-y-3 pt-2">
-                    <!-- Part 1: Structure & Mounting -->
+                    <!-- Part 1: PCU & Commissioning -->
+                    <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">1. PCU & Commissioning Technician *</span>
+                            <span class="text-[10px] font-semibold bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded-full">Part 1</span>
+                        </div>
+                        <p class="text-[11px] text-emerald-700 mb-2">Responsible for: Inverter/PCU electrical parameters, battery bank/stands, synchronized power-on, and plant commissioning.</p>
+                        <select name="commissioning_engineer_id" :required="dispatchMode === 'installation_bundle'"
+                                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white">
+                            <option value="">-- Assign PCU & Commissioning Technician --</option>
+                            @foreach($engineers as $eng)
+                                <option value="{{ $eng->id }}" {{ old('commissioning_engineer_id') == $eng->id ? 'selected' : '' }}>
+                                    {{ $eng->name }} ({{ $eng->employee_code }}) - {{ $eng->designation }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <!-- Part 2: System Installation & Commissioning -->
                     <div class="bg-blue-50/70 p-4 rounded-xl border border-blue-200">
                         <div class="flex items-center justify-between mb-1.5">
-                            <span class="text-xs font-bold uppercase tracking-wider text-blue-900">1. Structure & Module Mounting Technician *</span>
-                            <span class="text-[10px] font-semibold bg-blue-200 text-blue-800 px-2 py-0.5 rounded-full">Part 1</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-900">2. System Installation & Commissioning Technician *</span>
+                            <span class="text-[10px] font-semibold bg-blue-200 text-blue-800 px-2 py-0.5 rounded-full">Part 2</span>
                         </div>
-                        <p class="text-[11px] text-blue-700 mb-2">Responsible for: Modules delivered, row/string mounting, wind safety fixing, and washing arrangements.</p>
+                        <p class="text-[11px] text-blue-700 mb-2">Responsible for: Modules delivery, structure installation, row/string mounting, wind safety fixing, and system mounting.</p>
                         <select name="structure_engineer_id" :required="dispatchMode === 'installation_bundle'"
                                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white">
-                            <option value="">-- Assign Structure Technician --</option>
+                            <option value="">-- Assign System Installation Technician --</option>
                             @foreach($engineers as $eng)
                                 <option value="{{ $eng->id }}" {{ old('structure_engineer_id') == $eng->id ? 'selected' : '' }}>
                                     {{ $eng->name }} ({{ $eng->employee_code }}) - {{ $eng->designation }}
@@ -199,36 +217,18 @@
                         </select>
                     </div>
 
-                    <!-- Part 2: Electrical & Cabling -->
+                    <!-- Part 3: Electrical & Commissioning -->
                     <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200">
                         <div class="flex items-center justify-between mb-1.5">
-                            <span class="text-xs font-bold uppercase tracking-wider text-amber-900">2. Electrical & Cabling Technician *</span>
-                            <span class="text-[10px] font-semibold bg-amber-200 text-amber-800 px-2 py-0.5 rounded-full">Part 2</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-900">3. Electrical & Commissioning Technician *</span>
+                            <span class="text-[10px] font-semibold bg-amber-200 text-amber-800 px-2 py-0.5 rounded-full">Part 3</span>
                         </div>
-                        <p class="text-[11px] text-amber-700 mb-2">Responsible for: Earthing pits, string wiring, AJB configuration, DCDB, ACDB, and cable routing.</p>
+                        <p class="text-[11px] text-amber-700 mb-2">Responsible for: Earthing pits, string wiring, AJB configuration, DCDB, ACDB, cable routing, and electrical commissioning.</p>
                         <select name="electrical_engineer_id" :required="dispatchMode === 'installation_bundle'"
                                 class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none bg-white">
-                            <option value="">-- Assign Electrical Technician --</option>
+                            <option value="">-- Assign Electrical & Commissioning Technician --</option>
                             @foreach($engineers as $eng)
                                 <option value="{{ $eng->id }}" {{ old('electrical_engineer_id') == $eng->id ? 'selected' : '' }}>
-                                    {{ $eng->name }} ({{ $eng->employee_code }}) - {{ $eng->designation }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <!-- Part 3: Inverter & Commissioning -->
-                    <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
-                        <div class="flex items-center justify-between mb-1.5">
-                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-900">3. Inverter (PCU) & Commissioning Technician *</span>
-                            <span class="text-[10px] font-semibold bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded-full">Part 3</span>
-                        </div>
-                        <p class="text-[11px] text-emerald-700 mb-2">Responsible for: Inverter/PCU electrical parameters, battery bank/stands, synchronized power-on, and plant handover.</p>
-                        <select name="commissioning_engineer_id" :required="dispatchMode === 'installation_bundle'"
-                                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white">
-                            <option value="">-- Assign Commissioning Technician --</option>
-                            @foreach($engineers as $eng)
-                                <option value="{{ $eng->id }}" {{ old('commissioning_engineer_id') == $eng->id ? 'selected' : '' }}>
                                     {{ $eng->name }} ({{ $eng->employee_code }}) - {{ $eng->designation }}
                                 </option>
                             @endforeach

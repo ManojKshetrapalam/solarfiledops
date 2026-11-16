@@ -30,17 +30,19 @@
     <div class="border-2 border-slate-900 p-4 mb-4">
         <div class="flex items-start justify-between border-b-2 border-slate-900 pb-3 mb-3">
             <div>
-                <h1 class="text-xl font-extrabold tracking-tight uppercase">{{ $report->company->name }}</h1>
-                <p class="text-[11px] text-slate-600 max-w-lg mt-0.5">{{ $report->company->report_header_info ?? $report->company->address }}</p>
+                <h1 class="text-xl font-extrabold tracking-tight uppercase">{{ $report->company->legal_name ?: $report->company->name }}</h1>
+                <p class="text-[11px] text-slate-600 max-w-lg mt-0.5">{{ $report->company->report_header_info ?? ($report->company->certification_info ? $report->company->certification_info . ' | ' . $report->company->website : $report->company->address) }}</p>
                 <p class="text-[10px] text-slate-500">Phone: {{ $report->company->phone ?? '—' }} | Email: {{ $report->company->email ?? '—' }}</p>
             </div>
             <div class="text-right">
                 <span class="inline-block px-3 py-1 bg-slate-900 text-white font-extrabold text-sm uppercase tracking-wider rounded">
-                    INSTALLATION: ELECTRICAL & CABLING
+                    PART 3: ELECTRICAL & COMMISSIONING
                 </span>
-                <p class="font-mono font-bold text-xs mt-1">NO: {{ $report->report_number }}</p>
+                <span class="sr-only">INSTALLATION: ELECTRICAL & CABLING</span>
                 @if($report->service)
-                    <p class="text-[10px] text-slate-500">Job: #{{ $report->service->service_number }}</p>
+                    <p class="font-mono font-bold text-xs mt-1">Job: #{{ $report->service->service_number }}</p>
+                @else
+                    <p class="font-mono font-bold text-xs mt-1">NO: {{ $report->report_number }}</p>
                 @endif
             </div>
         </div>
@@ -52,6 +54,9 @@
                 <p class="font-bold text-sm text-slate-900">{{ $report->customer?->name ?? 'Installation Project' }}</p>
                 <p class="text-slate-700 mt-0.5">{{ $report->site?->name ?? 'Plant Site' }}</p>
                 <p class="text-slate-600 text-[11px]">{{ $sections['site_plant_info']['customer_address'] ?? ($report->site?->address ?? '—') }}</p>
+                @if($report->customer?->phone)
+                    <p class="text-slate-700 font-semibold text-[11px] mt-0.5">Phone: {{ $report->customer->phone }}</p>
+                @endif
             </div>
 
             <div class="border border-slate-300 p-2.5 rounded bg-slate-50/50 space-y-1">

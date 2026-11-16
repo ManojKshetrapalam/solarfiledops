@@ -61,10 +61,15 @@
     <div class="space-y-3">
         @forelse($reports as $rep)
             <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-mono font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">
-                        {{ $rep->report_number }}
-                    </span>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xs font-mono font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">
+                            {{ $rep->report_number }}
+                        </span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold border {{ $rep->type_badge_class }}">
+                            {{ $rep->type_display_name }}
+                        </span>
+                    </div>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border {{ $rep->status_badge_class }}">
                         {{ strtoupper(str_replace('_', ' ', $rep->status)) }}
                     </span>

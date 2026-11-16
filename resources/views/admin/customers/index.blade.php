@@ -21,7 +21,7 @@
 
     <!-- Filter Card -->
     <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
-        <form method="GET" action="{{ route('admin.customers.index') }}" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <form method="GET" action="{{ route('admin.customers.index') }}" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
             <div>
                 <label class="block font-bold text-slate-600 mb-1">Search Customer / Company</label>
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="Customer name, company, phone, email..."
@@ -35,6 +35,16 @@
                     @foreach($companies as $c)
                         <option value="{{ $c->id }}" {{ request('company_id') == $c->id ? 'selected' : '' }}>{{ $c->name }}</option>
                     @endforeach
+                </select>
+            </div>
+
+            <div>
+                <label class="block font-bold text-slate-600 mb-1">Classification</label>
+                <select name="customer_type" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                    <option value="">All Classifications</option>
+                    <option value="domestic" {{ request('customer_type') === 'domestic' ? 'selected' : '' }}>Domestic</option>
+                    <option value="non_domestic" {{ request('customer_type') === 'non_domestic' ? 'selected' : '' }}>Non-Domestic / Commercial</option>
+                    <option value="institutions" {{ request('customer_type') === 'institutions' ? 'selected' : '' }}>Institutions</option>
                 </select>
             </div>
 
@@ -52,7 +62,7 @@
                 <thead>
                     <tr class="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
                         <th class="py-3.5 px-4">Customer Name</th>
-                        <th class="py-3.5 px-4">Company Entity</th>
+                        <th class="py-3.5 px-4">Company</th>
                         <th class="py-3.5 px-4">Contact</th>
                         <th class="py-3.5 px-4">Sites</th>
                         <th class="py-3.5 px-4">Services</th>
@@ -64,9 +74,18 @@
                     @forelse($customers as $cust)
                         <tr class="hover:bg-slate-50/60 transition-colors">
                             <td class="py-3 px-4">
-                                <a href="{{ route('admin.customers.show', $cust->id) }}" class="font-bold text-slate-900 hover:text-amber-600 text-sm block">
-                                    {{ $cust->name }}
-                                </a>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <a href="{{ route('admin.customers.show', $cust->id) }}" class="font-bold text-slate-900 hover:text-amber-600 text-sm block">
+                                        {{ $cust->name }}
+                                    </a>
+                                    @if($cust->customer_type === 'domestic')
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">Domestic</span>
+                                    @elseif($cust->customer_type === 'institutions')
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200">Institutions</span>
+                                    @elseif($cust->customer_type === 'non_domestic')
+                                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">Non-Domestic</span>
+                                    @endif
+                                </div>
                                 <span class="text-slate-400 text-[11px] truncate max-w-xs block">{{ $cust->address ?? 'No address entered' }}</span>
                             </td>
                             <td class="py-3 px-4">

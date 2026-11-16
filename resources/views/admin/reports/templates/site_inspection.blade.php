@@ -95,11 +95,22 @@
             </h3>
             <div class="grid grid-cols-2 gap-3 text-xs mb-3">
                 <div><span class="text-slate-400 block text-[10px] uppercase font-semibold">Building Type</span> <strong class="text-slate-900">{{ $sections['customer_site_details']['building_type'] ?? '—' }}</strong></div>
-                <div><span class="text-slate-400 block text-[10px] uppercase font-semibold">Client Contact</span> {{ $sections['customer_site_details']['client_contact'] ?? '—' }}</div>
-                <div><span class="text-slate-400 block text-[10px] uppercase font-semibold">Main Incharge</span> {{ $sections['customer_site_details']['main_incharge'] ?? '—' }}</div>
-                <div><span class="text-slate-400 block text-[10px] uppercase font-semibold">Site Incharge</span> {{ $sections['customer_site_details']['site_incharge'] ?? '—' }}</div>
-                <div><span class="text-slate-400 block text-[10px] uppercase font-semibold">Caretaker / Security</span> {{ $sections['customer_site_details']['caretaker_contact'] ?? '—' }}</div>
                 <div><span class="text-slate-400 block text-[10px] uppercase font-semibold">Survey Engineer</span> {{ $report->engineer->name }}</div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+                    <span class="text-slate-500 block text-[10px] uppercase font-bold mb-1">Customer Contact (Authority)</span>
+                    <p class="font-bold text-slate-900 text-sm">{{ $sections['customer_site_details']['client_contact'] ?? '—' }}</p>
+                    <p class="text-slate-600 text-[11px]">Desgn: {{ $sections['customer_site_details']['client_contact_desgn'] ?? 'Management / Incharge' }}</p>
+                    <p class="text-slate-600 text-[11px]">Phone: {{ $sections['customer_site_details']['client_contact_phone'] ?? ($sections['customer_site_details']['client_contact'] ?? '—') }}</p>
+                </div>
+                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+                    <span class="text-slate-500 block text-[10px] uppercase font-bold mb-1">Authorised / Incharge</span>
+                    <p class="font-bold text-slate-900 text-sm">{{ $sections['customer_site_details']['main_incharge'] ?? '—' }}</p>
+                    <p class="text-slate-600 text-[11px]">Desgn: {{ $sections['customer_site_details']['main_incharge_desgn'] ?? 'Plant Incharge' }}</p>
+                    <p class="text-slate-600 text-[11px]">Phone: {{ $sections['customer_site_details']['main_incharge_phone'] ?? ($sections['customer_site_details']['main_incharge'] ?? '—') }}</p>
+                </div>
             </div>
             <div class="text-xs bg-slate-50 p-2.5 rounded-lg border border-slate-200">
                 <span class="text-slate-400 block text-[10px] uppercase font-bold">Address / Location</span>

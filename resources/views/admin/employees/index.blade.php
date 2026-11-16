@@ -72,7 +72,7 @@
                 <thead>
                     <tr class="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
                         <th class="py-3.5 px-4">Engineer / Staff</th>
-                        <th class="py-3.5 px-4">Entity</th>
+                        <th class="py-3.5 px-4">Companies</th>
                         <th class="py-3.5 px-4">User ID / Username</th>
                         <th class="py-3.5 px-4">Contact</th>
                         <th class="py-3.5 px-4">Active Jobs</th>
@@ -97,12 +97,20 @@
                                 </div>
                             </td>
                             <td class="py-3 px-4">
-                                @if($emp->company)
+                                @if($emp->companies->count() > 0)
+                                    <div class="flex flex-wrap gap-1 max-w-xs">
+                                        @foreach($emp->companies as $c)
+                                            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">
+                                                {{ $c->name }}
+                                            </span>
+                                        @endforeach
+                                    </div>
+                                @elseif($emp->company)
                                     <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200">
                                         {{ $emp->company->name }}
                                     </span>
                                 @else
-                                    <span class="text-slate-400">All Entities (Global)</span>
+                                    <span class="text-slate-400">All Companies (Global)</span>
                                 @endif
                             </td>
                             <td class="py-3 px-4">

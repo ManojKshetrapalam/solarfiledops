@@ -36,11 +36,13 @@
             </div>
             <div class="text-right">
                 <span class="inline-block px-3 py-1 bg-slate-900 text-white font-extrabold text-sm uppercase tracking-wider rounded">
-                    INSTALLATION & COMMISSIONING
+                    PART 1: PCU & COMMISSIONING
                 </span>
-                <p class="font-mono font-bold text-xs mt-1">NO: {{ $report->report_number }}</p>
+                <span class="sr-only">INSTALLATION & COMMISSIONING</span>
                 @if($report->service)
-                    <p class="text-[10px] text-slate-500">Job: #{{ $report->service->service_number }}</p>
+                    <p class="font-mono font-bold text-xs mt-1">Job: #{{ $report->service->service_number }}</p>
+                @else
+                    <p class="font-mono font-bold text-xs mt-1">NO: {{ $report->report_number }}</p>
                 @endif
             </div>
         </div>

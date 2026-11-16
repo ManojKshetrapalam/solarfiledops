@@ -17,7 +17,7 @@ class EmployeeController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = User::with('company')
+        $query = User::with(['company', 'companies'])
             ->withCount([
                 'assignedServices as active_services_count' => fn($q) => $q->whereIn('status', ['assigned', 'in_progress', 'correction_required']),
                 'assignedServices as completed_services_count' => fn($q) => $q->where('status', 'completed'),
@@ -31,7 +31,11 @@ class EmployeeController extends Controller
         }
 
         if ($request->filled('company_id')) {
-            $query->where('company_id', $request->company_id);
+            $cId = $request->company_id;
+            $query->where(function ($q) use ($cId) {
+                $q->where('company_id', $cId)
+                  ->orWhereHas('companies', fn($cq) => $cq->where('companies.id', $cId));
+            });
         }
 
         if ($request->filled('login_status')) {
@@ -91,6 +95,10 @@ class EmployeeController extends Controller
         unset($validated['profile_photo']);
         $companyIds = $request->input('company_ids', []);
         unset($validated['company_ids']);
+
+        if (!empty($companyIds) && empty($validated['company_id'])) {
+            $validated['company_id'] = $companyIds[0];
+        }
 
         $plainPassword = $validated['password'];
         $validated['password'] = Hash::make($plainPassword);
@@ -187,13 +195,17 @@ class EmployeeController extends Controller
         $companyIds = $request->input('company_ids', []);
         unset($validated['company_ids']);
 
+        if ($request->has('company_ids')) {
+            $validated['company_id'] = !empty($companyIds) ? ($validated['company_id'] ?? $companyIds[0]) : null;
+        }
+
         $old = $employee->toArray();
         $employee->update($validated);
 
         // Sync company_user pivot memberships
-        if (!empty($companyIds)) {
+        if ($request->has('company_ids')) {
             $syncData = [];
-            $primaryCompanyId = $employee->company_id ?: $companyIds[0];
+            $primaryCompanyId = $employee->company_id ?: ($companyIds[0] ?? null);
             foreach ($companyIds as $cId) {
                 $syncData[$cId] = [
                     'role_in_company' => $employee->role === 'admin_operations' ? 'admin_operations' : 'engineer',

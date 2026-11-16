@@ -57,9 +57,9 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Assigned Company / Entity</label>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Primary Company</label>
                     <select name="company_id" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
-                        <option value="">-- Unassigned / All Entities --</option>
+                        <option value="">-- Auto-select from chosen companies --</option>
                         @foreach($companies as $c)
                             <option value="{{ $c->id }}" {{ old('company_id', $employee->company_id) == $c->id ? 'selected' : '' }}>{{ $c->name }} ({{ $c->code }})</option>
                         @endforeach
@@ -67,12 +67,42 @@
                 </div>
             </div>
 
+            <!-- Multi-Company Selection (Same employee for any number of companies) -->
+            @php
+                $assignedCompanyIds = old('company_ids', $employee->companies->pluck('id')->toArray());
+                if (empty($assignedCompanyIds) && $employee->company_id) {
+                    $assignedCompanyIds = [$employee->company_id];
+                }
+            @endphp
+            <div class="bg-amber-50/50 p-4 rounded-xl border border-amber-200">
+                <div class="flex items-center justify-between mb-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-900">
+                        Assigned Companies (Multi-Company Access)
+                    </label>
+                    <span class="text-[10px] font-semibold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
+                        Client Standard: Same employee can be assigned to multiple companies
+                    </span>
+                </div>
+                <p class="text-xs text-slate-600 mb-3">Select all companies where this technician or administrator operates.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                    @foreach($companies as $c)
+                        <label class="flex items-center gap-2.5 p-2 rounded-lg bg-white border border-slate-200 hover:border-amber-400 cursor-pointer text-xs font-medium text-slate-800 transition-colors">
+                            <input type="checkbox" name="company_ids[]" value="{{ $c->id }}"
+                                   {{ in_array($c->id, $assignedCompanyIds) ? 'checked' : '' }}
+                                   class="rounded text-amber-500 focus:ring-amber-400 h-4 w-4">
+                            <span>{{ $c->name }} <span class="text-slate-400 font-mono text-[10px]">({{ $c->code }})</span></span>
+                        </label>
+                    @endforeach
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Role *</label>
                     <select name="role" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
-                        <option value="engineer" {{ old('role', $employee->role) == 'engineer' ? 'selected' : '' }}>Field Engineer</option>
-                        <option value="admin" {{ old('role', $employee->role) == 'admin' ? 'selected' : '' }}>Administrator</option>
+                        <option value="engineer" {{ old('role', $employee->role) == 'engineer' ? 'selected' : '' }}>Field Engineer / Technician</option>
+                        <option value="admin_operations" {{ old('role', $employee->role) == 'admin_operations' ? 'selected' : '' }}>Admin Operations</option>
+                        <option value="super_admin" {{ old('role', $employee->role) == 'super_admin' ? 'selected' : '' }}>Super Admin</option>
                     </select>
                 </div>
 

@@ -14,14 +14,23 @@
         <form action="{{ route('admin.customers.store') }}" method="POST" class="space-y-4">
             @csrf
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Company / Entity *</label>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Company *</label>
                     <select name="company_id" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
                         <option value="">-- Select Company --</option>
                         @foreach($companies as $c)
                             <option value="{{ $c->id }}" {{ old('company_id') == $c->id ? 'selected' : '' }}>{{ $c->name }} ({{ $c->code }})</option>
                         @endforeach
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Classification *</label>
+                    <select name="customer_type" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        <option value="domestic" {{ old('customer_type') === 'domestic' ? 'selected' : '' }}>Domestic</option>
+                        <option value="non_domestic" {{ old('customer_type', 'non_domestic') === 'non_domestic' ? 'selected' : '' }}>Non-Domestic / Commercial</option>
+                        <option value="institutions" {{ old('customer_type') === 'institutions' ? 'selected' : '' }}>Institutions</option>
                     </select>
                 </div>
 

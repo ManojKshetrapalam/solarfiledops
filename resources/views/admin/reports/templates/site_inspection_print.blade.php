@@ -38,9 +38,10 @@
                 <span class="inline-block px-3 py-1 bg-slate-900 text-white font-extrabold text-sm uppercase tracking-wider rounded">
                     SITE INSPECTION SURVEY REPORT
                 </span>
-                <p class="font-mono font-bold text-xs mt-1">NO: {{ $report->report_number }}</p>
                 @if($report->service)
-                    <p class="text-[10px] text-slate-500">Job: #{{ $report->service->service_number }}</p>
+                    <p class="font-mono font-bold text-xs mt-1">Job: #{{ $report->service->service_number }}</p>
+                @else
+                    <p class="font-mono font-bold text-xs mt-1">NO: {{ $report->report_number }}</p>
                 @endif
             </div>
         </div>
@@ -52,6 +53,9 @@
                 <p class="font-bold text-sm text-slate-900">{{ $report->customer?->name ?? 'Survey Project' }}</p>
                 <p class="text-slate-700 mt-0.5">{{ $report->site?->name ?? 'Proposed Site' }}</p>
                 <p class="text-slate-600 text-[11px]">{{ $sections['customer_site_details']['customer_address'] ?? ($report->site?->address ?? '—') }}</p>
+                @if($report->customer?->phone)
+                    <p class="text-slate-700 font-semibold text-[11px] mt-0.5">Phone: {{ $report->customer->phone }}</p>
+                @endif
             </div>
 
             <div class="border border-slate-300 p-2.5 rounded bg-slate-50/50 space-y-1">

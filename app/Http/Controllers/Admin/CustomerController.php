@@ -21,6 +21,10 @@ class CustomerController extends Controller
             $query->where('company_id', $request->company_id);
         }
 
+        if ($request->filled('customer_type')) {
+            $query->where('customer_type', $request->customer_type);
+        }
+
         if ($request->filled('search')) {
             $s = $request->search;
             $query->where(function($q) use ($s) {

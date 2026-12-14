@@ -27,6 +27,10 @@
         </button>
     </div>
 
+    @php
+        $reportCompanyId = $report->company_id ?? $report->service?->company_id;
+        $fbLogoUrl = print_enabled('customer_feedback', 'logo', $reportCompanyId) ? app_logo_url($reportCompanyId) : null;
+    @endphp
     <!-- Official Document Header -->
     <div class="border-2 border-slate-900 p-3 mb-3 text-center relative">
         <div class="absolute top-3 right-3 text-right text-[10px]">
@@ -37,15 +41,23 @@
             @endif
         </div>
 
-        <h1 class="text-base font-black tracking-wider uppercase text-slate-900">SUN ON EARTH SOLAR TECHNOLOGIES</h1>
-        <p class="text-[11px] font-bold text-slate-700 tracking-wide uppercase">POWER DIVISION FROM SABHA SOLAR</p>
-        <p class="text-[10px] text-slate-600">BENGALURU, KARNATAKA, INDIA</p>
+        @if($fbLogoUrl)
+            <img src="{{ $fbLogoUrl }}" alt="{{ $report->company?->name }}" class="h-12 max-w-[140px] object-contain mx-auto mb-1.5">
+        @endif
+        <h1 class="text-base font-black tracking-wider uppercase text-slate-900">{{ frontend_content('reports_print.feedback_company_title', 'SUN ON EARTH SOLAR TECHNOLOGIES', $reportCompanyId) }}</h1>
+        @if(print_enabled('customer_feedback', 'header_contact', $reportCompanyId))
+            <p class="text-[11px] font-bold text-slate-700 tracking-wide uppercase">{{ $report->company?->report_header_info ?? frontend_content('branding.tagline', 'POWER DIVISION', $reportCompanyId) }}</p>
+            @if($report->company?->address)
+                <p class="text-[10px] text-slate-600">{{ $report->company->address }}</p>
+            @endif
+        @endif
         <div class="mt-2 pt-1 border-t border-slate-300">
-            <h2 class="text-sm font-extrabold tracking-wide uppercase text-slate-900">CUSTOMER FEEDBACK & SATISFACTION FORM</h2>
+            <h2 class="text-sm font-extrabold tracking-wide uppercase text-slate-900">{{ frontend_content('reports_print.title_customer_feedback', 'CUSTOMER FEEDBACK & SATISFACTION FORM', $reportCompanyId) }}</h2>
             <p class="text-[9px] text-slate-500 italic">To be completed after installation, service, maintenance, inspection or complaint resolution</p>
         </div>
     </div>
 
+    @if(print_enabled('customer_feedback', 'customer_details', $reportCompanyId))
     <!-- 1. CUSTOMER & PROJECT DETAILS -->
     <div class="border border-slate-900 mb-3">
         <div class="bg-slate-900 text-white px-2.5 py-1 font-bold text-[10px] uppercase tracking-wider">
@@ -96,6 +108,7 @@
             </div>
         </div>
     </div>
+    @endif
 
     <!-- 2. YOUR EXPERIENCE -->
     <div class="border border-slate-900 mb-3">
@@ -440,6 +453,7 @@
         </div>
     </div>
 
+    @if(print_enabled('customer_feedback', 'signatures', $reportCompanyId))
     <!-- FOR OFFICE USE -->
     <div class="border-2 border-slate-900 p-2.5 text-[10px] bg-slate-50/50">
         <span class="font-extrabold uppercase text-[10px] text-slate-900 block mb-1">FOR OFFICE USE</span>
@@ -470,5 +484,10 @@
             </div>
         </div>
     </div>
+    @endif
+
+    @if(print_enabled('customer_feedback', 'footer', $reportCompanyId) && $report->company?->report_footer_info)
+        <p class="text-[10px] text-slate-500 text-center mt-3">{{ $report->company->report_footer_info }}</p>
+    @endif
 </body>
 </html>

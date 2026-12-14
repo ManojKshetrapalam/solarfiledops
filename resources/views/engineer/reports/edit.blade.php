@@ -1,6 +1,6 @@
 @extends('layouts.engineer')
 
-@section('mobile_title', 'Report ' . $report->report_number)
+@section('mobile_title', frontend_content('form_sections.service_report.title', 'Report') . ' ' . $report->report_number)
 @section('header_back_url', route('engineer.services.show', $report->service_id))
 @section('hide_bottom_nav', 'true')
 

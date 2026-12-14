@@ -26,26 +26,19 @@
         </button>
     </div>
 
+    @php
+        $reportCompanyId = $report->company_id ?? $report->service?->company_id;
+    @endphp
+
     <!-- Official Header -->
     <div class="border-2 border-slate-900 p-4 mb-4">
-        <div class="flex items-start justify-between border-b-2 border-slate-900 pb-3 mb-3">
-            <div>
-                <h1 class="text-xl font-extrabold tracking-tight uppercase">{{ $report->company->legal_name ?: $report->company->name }}</h1>
-                <p class="text-[11px] text-slate-600 max-w-lg mt-0.5">{{ $report->company->report_header_info ?? ($report->company->certification_info ? $report->company->certification_info . ' | ' . $report->company->website : $report->company->address) }}</p>
-                <p class="text-[10px] text-slate-500">Phone: {{ $report->company->phone ?? '—' }} | Email: {{ $report->company->email ?? '—' }}</p>
-            </div>
-            <div class="text-right">
-                <span class="inline-block px-3 py-1 bg-slate-900 text-white font-extrabold text-sm uppercase tracking-wider rounded">
-                    SERVICE REPORT
-                </span>
-                @if($report->service)
-                    <p class="font-mono font-bold text-xs mt-1">Job: #{{ $report->service->service_number }}</p>
-                @else
-                    <p class="font-mono font-bold text-xs mt-1">Job: #{{ $report->report_number }}</p>
-                @endif
-            </div>
-        </div>
+        @include('admin.reports.partials.print_header', [
+            'report' => $report,
+            'templateSlug' => 'service_report',
+            'title' => 'SERVICE REPORT',
+        ])
 
+        @if(print_enabled('service_report', 'customer_details', $reportCompanyId))
         <!-- Customer & Service Header -->
         <div class="grid grid-cols-2 gap-4 text-xs">
             <div class="border border-slate-300 p-2.5 rounded bg-slate-50/50">
@@ -77,6 +70,7 @@
                 </div>
             </div>
         </div>
+        @endif
     </div>
 
     <!-- TEST CONDUCTED -->
@@ -87,9 +81,10 @@
 
         <div class="p-3 space-y-3">
             <!-- Solar Module Inspection -->
+            @if(print_enabled('service_report', 'module_inspection', $reportCompanyId))
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    1. Solar Module Inspection
+                    1. {{ frontend_content('form_sections.service_report.module_inspection', 'Solar Module Inspection', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-4 gap-2">
                     <div><span class="text-slate-500 block text-[10px]">Condition:</span> <strong>{{ strtoupper(str_replace('_', ' ', $sections['module_inspection']['condition'] ?? '—')) }}</strong></div>
@@ -98,11 +93,13 @@
                     <div><span class="text-slate-500 block text-[10px]">Remarks:</span> <span>{{ $sections['module_inspection']['remarks'] ?? '—' }}</span></div>
                 </div>
             </div>
+            @endif
 
             <!-- Structure Inspection -->
+            @if(print_enabled('service_report', 'structure_inspection', $reportCompanyId))
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    2. Structure Inspection
+                    2. {{ frontend_content('form_sections.service_report.structure_inspection', 'Structure Inspection', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-4 gap-2">
                     <div><span class="text-slate-500 block text-[10px]">Condition (Rigidity):</span> <strong>{{ strtoupper(str_replace('_', ' ', $sections['structure_inspection']['condition'] ?? '—')) }}</strong></div>
@@ -111,11 +108,13 @@
                     <div><span class="text-slate-500 block text-[10px]">Remarks:</span> <span>{{ $sections['structure_inspection']['remarks'] ?? '—' }}</span></div>
                 </div>
             </div>
+            @endif
 
             <!-- Power Conditioning Unit -->
+            @if(print_enabled('service_report', 'pcu_inspection', $reportCompanyId))
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    3. Power Conditioning Unit (PCU)
+                    3. {{ frontend_content('form_sections.service_report.pcu_inspection', 'Power Conditioning Unit (PCU)', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-6 gap-2">
                     <div><span class="text-slate-500 block text-[10px]">Capacity:</span> <strong>{{ $sections['pcu_inspection']['capacity'] ?? '—' }}</strong></div>
@@ -131,11 +130,13 @@
                     <div><span class="text-slate-500 block text-[10px]">Array / Battery V:</span> {{ $sections['pcu_inspection']['array_voltage'] ?? '—' }} / {{ $sections['pcu_inspection']['battery_voltage'] ?? '—' }}</div>
                 </div>
             </div>
+            @endif
 
             <!-- Battery Inspection -->
+            @if(print_enabled('service_report', 'battery_inspection', $reportCompanyId))
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    4. Battery Inspection
+                    4. {{ frontend_content('form_sections.service_report.battery_inspection', 'Battery Inspection', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-6 gap-2">
                     <div><span class="text-slate-500 block text-[10px]">Capacity:</span> <strong>{{ $sections['battery_inspection']['battery_capacity'] ?? '—' }}</strong></div>
@@ -146,12 +147,13 @@
                     <div><span class="text-slate-500 block text-[10px]">Connectors:</span> {{ $sections['battery_inspection']['battery_connectors'] ?? '—' }}</div>
                 </div>
             </div>
+            @endif
 
             <!-- Complaint Details -->
-            @if(!empty($sections['complaint_details']['complaint_details']) || !empty($sections['complaint_details']['rectified_report_detailed']))
+            @if(print_enabled('service_report', 'complaint_details', $reportCompanyId) && (!empty($sections['complaint_details']['complaint_details']) || !empty($sections['complaint_details']['rectified_report_detailed'])))
                 <div>
                     <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                        5. Complaint & Rectification Report
+                        5. {{ frontend_content('form_sections.service_report.complaint_details', 'Complaint & Rectification Report', $reportCompanyId) }}
                     </h3>
                     <p class="text-[11px]"><strong class="text-slate-600">Complaint:</strong> {{ $sections['complaint_details']['complaint_details'] }}</p>
                     <p class="text-[11px] mt-0.5"><strong class="text-slate-600">Rectified Report:</strong> {{ $sections['complaint_details']['rectified_report_detailed'] }}</p>
@@ -159,17 +161,19 @@
             @endif
 
             <!-- General Remarks -->
+            @if(print_enabled('service_report', 'remarks', $reportCompanyId))
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    6. General Remarks
+                    6. {{ frontend_content('form_sections.service_report.remarks', 'General Remarks', $reportCompanyId) }}
                 </h3>
                 <p class="text-[11px]">{{ $sections['remarks']['general_remarks'] ?? 'Routine inspection completed successfully.' }}</p>
             </div>
+            @endif
         </div>
     </div>
 
     <!-- Photo Evidences in Print -->
-    @if($report->photos->count() > 0)
+    @if($report->photos->count() > 0 && print_enabled('service_report', 'photos', $reportCompanyId))
         <div class="border border-slate-900 mb-4 page-break-inside-avoid">
             <div class="bg-slate-900 text-white px-3 py-1 font-bold text-xs uppercase tracking-wider">
                 Inspection Photographic Evidence
@@ -186,11 +190,8 @@
         </div>
     @endif
 
-    @php
-        $reportCompanyId = $report->company_id ?? $report->service?->company_id;
-    @endphp
-
     <!-- Official Sign-off Table -->
+    @if(print_enabled('service_report', 'signatures', $reportCompanyId))
     <div class="border-2 border-slate-900 grid grid-cols-3 divide-x-2 divide-slate-900 text-center">
         <!-- Service Done By -->
         <div class="p-3 flex flex-col justify-between h-28">
@@ -229,5 +230,10 @@
             <span class="text-[9px] text-slate-400 border-t pt-0.5">{{ frontend_content('reports_print.admin_operations', 'Admin Operations', $reportCompanyId) }}</span>
         </div>
     </div>
+    @endif
+
+    @if(print_enabled('service_report', 'footer', $reportCompanyId) && $report->company?->report_footer_info)
+        <p class="text-[10px] text-slate-500 text-center mt-3">{{ $report->company->report_footer_info }}</p>
+    @endif
 </body>
 </html>

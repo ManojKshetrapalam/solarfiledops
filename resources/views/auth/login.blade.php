@@ -7,11 +7,15 @@
     <div class="w-full max-w-md">
         <!-- Brand Header -->
         <div class="text-center mb-8">
-            <div class="inline-flex w-14 h-14 rounded-2xl bg-amber-500 text-slate-950 items-center justify-center font-black shadow-xl shadow-amber-500/20 mb-3">
-                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-            </div>
+            @if($logoUrl = app_logo_url())
+                <img src="{{ $logoUrl }}" alt="@content('branding.app_name', 'Sun on Earth')" class="h-14 max-w-[180px] object-contain mx-auto mb-3 rounded-xl bg-white/95 p-1.5 shadow-xl">
+            @else
+                <div class="inline-flex w-14 h-14 rounded-2xl bg-amber-500 text-slate-950 items-center justify-center font-black shadow-xl shadow-amber-500/20 mb-3">
+                    <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </div>
+            @endif
             <h1 class="text-2xl font-extrabold text-white tracking-tight">@content('branding.app_name', 'Sun on Earth')</h1>
             <p class="text-xs text-amber-400 font-semibold tracking-wider uppercase mt-1">@content('branding.tagline', 'Solar Group • Operations & Management')</p>
         </div>

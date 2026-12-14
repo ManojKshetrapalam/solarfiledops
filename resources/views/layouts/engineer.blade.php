@@ -13,18 +13,22 @@
                         </svg>
                     </a>
                 @else
-                    <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-black shrink-0 shadow-sm">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                        </svg>
-                    </div>
+                    @if($engLogoUrl = app_logo_url(auth()->user()->company_id))
+                        <img src="{{ $engLogoUrl }}" alt="{{ auth()->user()->company?->name ?? 'Logo' }}" class="w-8 h-8 rounded-lg object-contain bg-white p-0.5 shrink-0 shadow-sm">
+                    @else
+                        <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-black shrink-0 shadow-sm">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                        </div>
+                    @endif
                 @endif
                 <div class="min-w-0 flex-1">
                     <h1 class="text-sm font-bold tracking-tight text-white leading-tight truncate">
-                        @yield('mobile_title', 'Solar Field Ops')
+                        @yield('mobile_title', frontend_content('branding.app_name', 'Solar Field Ops'))
                     </h1>
                     <p class="text-[10px] text-amber-400 font-medium truncate">
-                        {{ auth()->user()->company?->name ?? 'Solar Field Operations' }}
+                        {{ auth()->user()->company?->name ?? frontend_content('branding.tagline', 'Solar Field Operations') }}
                     </p>
                 </div>
             </div>

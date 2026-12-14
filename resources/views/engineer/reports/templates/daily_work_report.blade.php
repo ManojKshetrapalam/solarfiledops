@@ -1,6 +1,6 @@
 @extends('layouts.engineer')
 
-@section('mobile_title', 'Daily Log: ' . $report->report_number)
+@section('mobile_title', frontend_content('form_sections.daily_work_report.title', 'Daily Log') . ': ' . $report->report_number)
 @section('header_back_url', route('engineer.daily-reports.index'))
 @section('hide_bottom_nav', 'true')
 

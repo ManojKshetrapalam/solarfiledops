@@ -4,10 +4,14 @@ namespace Tests\Feature;
 
 use App\Models\Company;
 use App\Models\FrontendContent;
+use App\Models\Report;
+use App\Models\ServiceType;
 use App\Models\User;
 use App\Services\FrontendContentService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class FrontendContentManagerTest extends TestCase
@@ -218,5 +222,107 @@ class FrontendContentManagerTest extends TestCase
             'default_value' => 'Duplicate App Name',
             'company_id' => null,
         ]);
+    }
+
+    public function test_super_admin_can_upload_and_remove_global_and_company_logos(): void
+    {
+        Storage::fake('public');
+        $superAdmin = User::where('role', 'super_admin')->firstOrFail();
+        $company = Company::firstOrFail();
+
+        // Global logo upload
+        $globalFile = UploadedFile::fake()->image('global-logo.png', 200, 80);
+        $this->actingAs($superAdmin)->post(route('cms.logo.upload'), [
+            'company_id' => 'global',
+            'logo' => $globalFile,
+        ])->assertRedirect();
+
+        $this->assertNotNull(app_logo_url(null));
+        auth()->logout();
+        $this->get('/login')->assertStatus(200)->assertSee('storage/cms/logos');
+
+        // Global logo removal
+        $this->actingAs($superAdmin)->delete(route('cms.logo.remove'), [
+            'company_id' => 'global',
+        ])->assertRedirect();
+
+        $this->assertNull(app_logo_url(null));
+
+        // Company logo upload
+        $companyFile = UploadedFile::fake()->image('company-logo.png', 200, 80);
+        $this->actingAs($superAdmin)->post(route('cms.logo.upload'), [
+            'company_id' => $company->id,
+            'logo' => $companyFile,
+        ])->assertRedirect();
+
+        $company->refresh();
+        $this->assertNotNull($company->logo_path);
+        $this->assertNotNull(app_logo_url($company->id));
+    }
+
+    public function test_cms_can_update_company_identity_and_form_names(): void
+    {
+        $superAdmin = User::where('role', 'super_admin')->firstOrFail();
+        $company = Company::firstOrFail();
+        $serviceType = ServiceType::firstOrFail();
+        $originalCode = $serviceType->code;
+        $originalSlug = $serviceType->report_template_slug;
+
+        $this->actingAs($superAdmin)->patch(route('cms.company.branding', $company->id), [
+            'name' => 'Apex Solar Group',
+            'legal_name' => 'Apex Solar Solutions Pvt Ltd',
+            'report_header_info' => 'ISO 9001 Certified',
+            'report_footer_info' => 'Thank you for choosing Apex Solar',
+        ])->assertRedirect();
+
+        $company->refresh();
+        $this->assertEquals('Apex Solar Group', $company->name);
+        $this->assertEquals('Apex Solar Solutions Pvt Ltd', $company->legal_name);
+
+        $this->actingAs($superAdmin)->patch(route('cms.forms.update', $serviceType->id), [
+            'name' => 'Annual Preventive Checkup',
+            'description' => 'Updated checkup form',
+        ])->assertRedirect();
+
+        $serviceType->refresh();
+        $this->assertEquals('Annual Preventive Checkup', $serviceType->name);
+        $this->assertEquals($originalCode, $serviceType->code);
+        $this->assertEquals($originalSlug, $serviceType->report_template_slug);
+    }
+
+    public function test_cms_print_toggles_hide_disabled_sections_from_print_view(): void
+    {
+        $superAdmin = User::where('role', 'super_admin')->firstOrFail();
+        $company = Company::firstOrFail();
+        $engineer = User::where('role', 'engineer')->firstOrFail();
+
+        $report = Report::create([
+            'report_number' => 'TST-PRT-0001',
+            'company_id' => $company->id,
+            'engineer_id' => $engineer->id,
+            'status' => 'submitted',
+        ]);
+
+        // Disable module_inspection and signatures for service_report
+        $this->actingAs($superAdmin)->post(route('cms.print.update'), [
+            'company_id' => 'global',
+            'template_slug' => 'service_report',
+            'sections' => [
+                'system_details' => '1',
+                'structure_inspection' => '1',
+                'pcu_inspection' => '1',
+                'battery_inspection' => '1',
+                'complaint_details' => '1',
+                'remarks' => '1',
+            ],
+        ])->assertRedirect();
+
+        $this->assertFalse(print_enabled('service_report', 'module_inspection', $company->id));
+        $this->assertTrue(print_enabled('service_report', 'structure_inspection', $company->id));
+
+        $response = $this->actingAs($superAdmin)->get(route('admin.reports.print', $report->id));
+        $response->assertStatus(200);
+        $response->assertDontSee('1. Solar Module Inspection');
+        $response->assertSee('2. Structure Inspection');
     }
 }

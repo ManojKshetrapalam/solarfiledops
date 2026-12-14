@@ -26,27 +26,18 @@
         </button>
     </div>
 
+    @php $reportCompanyId = $report->company_id ?? $report->service?->company_id; @endphp
+
     <!-- Official Header -->
     <div class="border-2 border-slate-900 p-4 mb-4">
-        <div class="flex items-start justify-between border-b-2 border-slate-900 pb-3 mb-3">
-            <div>
-                <h1 class="text-xl font-extrabold tracking-tight uppercase">{{ $report->company->legal_name ?: $report->company->name }}</h1>
-                <p class="text-[11px] text-slate-600 max-w-lg mt-0.5">{{ $report->company->report_header_info ?? ($report->company->certification_info ? $report->company->certification_info . ' | ' . $report->company->website : $report->company->address) }}</p>
-                <p class="text-[10px] text-slate-500">Phone: {{ $report->company->phone ?? '—' }} | Email: {{ $report->company->email ?? '—' }}</p>
-            </div>
-            <div class="text-right">
-                <span class="inline-block px-3 py-1 bg-slate-900 text-white font-extrabold text-sm uppercase tracking-wider rounded">
-                    PART 3: ELECTRICAL & COMMISSIONING
-                </span>
-                <span class="sr-only">INSTALLATION: ELECTRICAL & CABLING</span>
-                @if($report->service)
-                    <p class="font-mono font-bold text-xs mt-1">Job: #{{ $report->service->service_number }}</p>
-                @else
-                    <p class="font-mono font-bold text-xs mt-1">NO: {{ $report->report_number }}</p>
-                @endif
-            </div>
-        </div>
+        @include('admin.reports.partials.print_header', [
+            'report' => $report,
+            'templateSlug' => 'installation_electrical',
+            'title' => 'PART 3: ELECTRICAL & COMMISSIONING',
+            'srTitle' => 'INSTALLATION: ELECTRICAL & CABLING',
+        ])
 
+        @if(print_enabled('installation_electrical', 'customer_details', $reportCompanyId))
         <!-- Customer & Service Header -->
         <div class="grid grid-cols-2 gap-4 text-xs">
             <div class="border border-slate-300 p-2.5 rounded bg-slate-50/50">
@@ -78,6 +69,7 @@
                 </div>
             </div>
         </div>
+        @endif
     </div>
 
     <!-- ELECTRICAL TEST CONDUCTED & INSPECTION DETAILS -->
@@ -221,7 +213,7 @@
     </div>
 
     <!-- Photo Evidences in Print -->
-    @if($report->photos->count() > 0)
+    @if($report->photos->count() > 0 && print_enabled('installation_electrical', 'photos', $reportCompanyId))
         <div class="border border-slate-900 mb-4 page-break-inside-avoid">
             <div class="bg-slate-900 text-white px-3 py-1 font-bold text-xs uppercase tracking-wider">
                 Electrical Work Photographic Evidence
@@ -239,6 +231,7 @@
     @endif
 
     <!-- Official Sign-off Table -->
+    @if(print_enabled('installation_electrical', 'signatures', $reportCompanyId))
     <div class="border-2 border-slate-900 grid grid-cols-3 divide-x-2 divide-slate-900 text-center">
         <!-- Service Done By -->
         <div class="p-3 flex flex-col justify-between h-28">
@@ -278,5 +271,10 @@
             <span class="text-[9px] text-slate-400 border-t pt-0.5">Operations Director</span>
         </div>
     </div>
+    @endif
+
+    @if(print_enabled('installation_electrical', 'footer', $reportCompanyId) && $report->company?->report_footer_info)
+        <p class="text-[10px] text-slate-500 text-center mt-3">{{ $report->company->report_footer_info }}</p>
+    @endif
 </body>
 </html>

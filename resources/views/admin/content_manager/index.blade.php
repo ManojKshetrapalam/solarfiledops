@@ -102,6 +102,7 @@
             <div class="flex flex-wrap items-center gap-2.5">
                 <!-- Company Scope Selector -->
                 <form method="GET" action="{{ route('cms.index') }}" class="flex items-center gap-2">
+                    <input type="hidden" name="tab" value="{{ $activeTab }}">
                     @if(request('category')) <input type="hidden" name="category" value="{{ request('category') }}"> @endif
                     @if(request('status')) <input type="hidden" name="status" value="{{ request('status') }}"> @endif
                     @if(request('q')) <input type="hidden" name="q" value="{{ request('q') }}"> @endif
@@ -176,6 +177,25 @@
             </div>
         </div>
 
+        <!-- CMS Workspace Tabs -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-1.5 flex flex-wrap gap-1.5">
+            @php
+                $tabs = [
+                    'content' => 'Text, Labels & Form Details',
+                    'branding' => 'Logos & Company Identity',
+                    'forms' => 'Form Names',
+                    'print' => 'Print Report Controls',
+                ];
+            @endphp
+            @foreach($tabs as $tKey => $tLabel)
+                <a href="{{ route('cms.index', ['company_id' => $selectedCompanyId ?? 'global', 'tab' => $tKey]) }}"
+                   class="px-4 py-2 rounded-lg text-xs font-bold transition-all {{ $activeTab === $tKey ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
+                    {{ $tLabel }}
+                </a>
+            @endforeach
+        </div>
+
+        @if($activeTab === 'content')
         <!-- Filter & Search Toolbar -->
         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -356,6 +376,188 @@
         <div class="mt-4">
             {{ $contents->links() }}
         </div>
+        @elseif($activeTab === 'branding')
+        <!-- Logos & Company Identity -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">
+                        {{ $selectedCompany ? $selectedCompany->name . ' Logo' : 'Global Application Logo' }}
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Displayed on the login screen, navigation sidebar, mobile header, and printable reports.
+                    </p>
+                </div>
+
+                @php $currentLogoUrl = app_logo_url($selectedCompanyId); @endphp
+                <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    @if($currentLogoUrl)
+                        <img src="{{ $currentLogoUrl }}" alt="Active Logo" class="h-16 max-w-[160px] object-contain bg-white p-1.5 rounded-lg border border-slate-200">
+                    @else
+                        <div class="w-14 h-14 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-black">
+                            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                        </div>
+                    @endif
+                    <div class="text-xs text-slate-600">
+                        <p class="font-semibold text-slate-800">{{ $currentLogoUrl ? 'Custom logo active' : 'Using default system icon' }}</p>
+                        <p class="text-[11px] text-slate-500">Recommended: PNG or SVG with transparent background (max 4MB).</p>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ route('cms.logo.upload') }}" enctype="multipart/form-data" class="space-y-3">
+                    @csrf
+                    <input type="hidden" name="company_id" value="{{ $selectedCompanyId ?? 'global' }}">
+                    <input type="file" name="logo" accept="image/*" required
+                           class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-400">
+                    <div class="flex items-center gap-2">
+                        <button type="submit" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold">
+                            Upload & Publish Logo
+                        </button>
+                    </div>
+                </form>
+
+                @if($currentLogoUrl)
+                    <form method="POST" action="{{ route('cms.logo.remove') }}" onsubmit="return confirm('Remove custom logo and revert to default?');">
+                        @csrf
+                        @method('DELETE')
+                        <input type="hidden" name="company_id" value="{{ $selectedCompanyId ?? 'global' }}">
+                        <button type="submit" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-xs font-semibold">
+                            Remove Custom Logo
+                        </button>
+                    </form>
+                @endif
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4">
+                @if($selectedCompany)
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Company Identity & Report Header/Footer</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Edit company display name, legal name, and print header/footer details.</p>
+                    </div>
+                    <form method="POST" action="{{ route('cms.company.branding', $selectedCompany->id) }}" class="space-y-3">
+                        @csrf
+                        @method('PATCH')
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Display Name</label>
+                            <input type="text" name="name" value="{{ $selectedCompany->name }}" required class="w-full text-xs rounded-lg border-slate-300 focus:border-amber-500 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Official Legal Name (Used on Reports)</label>
+                            <input type="text" name="legal_name" value="{{ $selectedCompany->legal_name }}" class="w-full text-xs rounded-lg border-slate-300 focus:border-amber-500 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Report Header Info</label>
+                            <textarea name="report_header_info" rows="2" class="w-full text-xs rounded-lg border-slate-300 focus:border-amber-500 focus:ring-amber-500">{{ $selectedCompany->report_header_info }}</textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Report Footer Info</label>
+                            <textarea name="report_footer_info" rows="2" class="w-full text-xs rounded-lg border-slate-300 focus:border-amber-500 focus:ring-amber-500">{{ $selectedCompany->report_footer_info }}</textarea>
+                        </div>
+                        <button type="submit" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold">
+                            Save Company Identity
+                        </button>
+                    </form>
+                @else
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Global Application Names</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Select a specific company from the Scope dropdown above to edit that company's name, legal name, and report header/footer, or edit global app names in the Text & Labels tab under "Application Branding".</p>
+                    </div>
+                    <a href="{{ route('cms.index', ['company_id' => 'global', 'tab' => 'content', 'category' => 'branding']) }}"
+                       class="inline-flex items-center px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg text-xs font-bold">
+                        Edit Global Branding Text
+                    </a>
+                @endif
+            </div>
+        </div>
+        @elseif($activeTab === 'forms')
+        <!-- Form Names Management -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">Form & Service Type Names</h2>
+                    <p class="text-xs text-slate-500">Rename any form or service type. Internal codes and template routing stay intact with zero backend impact.</p>
+                </div>
+                <a href="{{ route('cms.index', ['company_id' => $selectedCompanyId ?? 'global', 'tab' => 'content', 'category' => 'form_sections']) }}"
+                   class="px-3 py-1.5 bg-amber-500/15 text-amber-800 hover:bg-amber-500/25 rounded-lg text-xs font-bold shrink-0">
+                    Edit Form Section Headings →
+                </a>
+            </div>
+
+            <div class="space-y-3">
+                @foreach($serviceTypes as $st)
+                    <form method="POST" action="{{ route('cms.forms.update', $st->id) }}" class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+                        @csrf
+                        @method('PATCH')
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="font-mono text-[11px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">{{ $st->code }}</span>
+                                <span class="text-[11px] text-slate-500">Template: <strong class="text-slate-700">{{ $st->report_template_slug }}</strong></span>
+                            </div>
+                            <button type="submit" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold">
+                                Save Form Name
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Service / Form Display Name</label>
+                                <input type="text" name="name" value="{{ $st->name }}" required class="w-full text-xs rounded-lg border-slate-300 focus:border-amber-500 focus:ring-amber-500 bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">Description</label>
+                                <input type="text" name="description" value="{{ $st->description }}" class="w-full text-xs rounded-lg border-slate-300 focus:border-amber-500 focus:ring-amber-500 bg-white">
+                            </div>
+                        </div>
+                    </form>
+                @endforeach
+            </div>
+        </div>
+        @elseif($activeTab === 'print')
+        <!-- Print Report Controls -->
+        <div class="space-y-4">
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+                <h2 class="text-base font-bold text-slate-900">Printable Report Section Controls</h2>
+                <p class="text-xs text-slate-500 mt-0.5">
+                    Enable or disable what appears in printed/PDF reports for
+                    <strong class="text-slate-800">{{ $selectedCompany ? $selectedCompany->name : 'Global System Defaults' }}</strong>.
+                    Unchecked sections are hidden from printouts while preserving all captured field data.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                @foreach($printSections as $tplSlug => $tplConfig)
+                    <form method="POST" action="{{ route('cms.print.update') }}" class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
+                        @csrf
+                        <input type="hidden" name="company_id" value="{{ $selectedCompanyId ?? 'global' }}">
+                        <input type="hidden" name="template_slug" value="{{ $tplSlug }}">
+
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                                <h3 class="text-sm font-bold text-slate-900">{{ $tplConfig['label'] }}</h3>
+                                <span class="font-mono text-[10px] text-slate-400">{{ $tplSlug }}</span>
+                            </div>
+
+                            <div class="space-y-2">
+                                @foreach($tplConfig['sections'] as $secKey => $secLabel)
+                                    <label class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 border border-slate-100 cursor-pointer">
+                                        <span class="text-xs font-medium text-slate-700">{{ $secLabel }}</span>
+                                        <input type="checkbox" name="sections[{{ $secKey }}]" value="1"
+                                               {{ !empty($printStates[$tplSlug][$secKey]) ? 'checked' : '' }}
+                                               class="rounded border-slate-300 text-amber-500 focus:ring-amber-500">
+                                    </label>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition-colors">
+                            Save & Publish Print Settings
+                        </button>
+                    </form>
+                @endforeach
+            </div>
+        </div>
+        @endif
 
         <!-- Audit History Modal -->
         <div x-show="historyOpen" class="fixed inset-0 z-50 overflow-y-auto" style="display: none;" x-cloak>

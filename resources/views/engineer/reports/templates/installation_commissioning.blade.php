@@ -1,6 +1,6 @@
 @extends('layouts.engineer')
 
-@section('mobile_title', 'Commissioning: ' . $report->report_number)
+@section('mobile_title', frontend_content('form_sections.installation_commissioning.title', 'Commissioning') . ': ' . $report->report_number)
 @section('header_back_url', $report->service_id ? route('engineer.services.show', $report->service_id) : route('engineer.reports.index'))
 @section('hide_bottom_nav', 'true')
 

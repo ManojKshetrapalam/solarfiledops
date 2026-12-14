@@ -17,6 +17,7 @@ class FrontendContentSeeder extends Seeder
             ['key' => 'branding.legal_name', 'category' => 'branding', 'default_value' => 'Sun on Earth Solar Solutions Pvt Ltd'],
             ['key' => 'branding.tagline', 'category' => 'branding', 'default_value' => 'Field Operations & Service Management'],
             ['key' => 'branding.footer_text', 'category' => 'branding', 'default_value' => 'Sun on Earth Solar Solutions Pvt Ltd • Solar Field Management System'],
+            ['key' => 'branding.logo_path', 'category' => 'branding', 'default_value' => ''],
 
             // 2. Dashboard
             ['key' => 'dashboard.title', 'category' => 'dashboard', 'default_value' => 'Operations Dashboard'],
@@ -101,6 +102,32 @@ class FrontendContentSeeder extends Seeder
             ['key' => 'reports_print.job_number', 'category' => 'reports_print', 'default_value' => 'Job #'],
             ['key' => 'reports_print.customer_contact', 'category' => 'reports_print', 'default_value' => 'Customer Contact (Authority)'],
             ['key' => 'reports_print.authorised_incharge', 'category' => 'reports_print', 'default_value' => 'Authorised / Incharge'],
+            ['key' => 'reports_print.title_service_report', 'category' => 'reports_print', 'default_value' => 'SERVICE REPORT'],
+            ['key' => 'reports_print.title_installation_structure', 'category' => 'reports_print', 'default_value' => 'PART 2: SYSTEM INSTALLATION & COMMISSIONING (STRUCTURE & MODULES)'],
+            ['key' => 'reports_print.title_installation_electrical', 'category' => 'reports_print', 'default_value' => 'PART 3: ELECTRICAL & COMMISSIONING'],
+            ['key' => 'reports_print.title_installation_commissioning', 'category' => 'reports_print', 'default_value' => 'PART 1: PCU & COMMISSIONING'],
+            ['key' => 'reports_print.title_site_inspection', 'category' => 'reports_print', 'default_value' => 'SITE INSPECTION SURVEY REPORT'],
+            ['key' => 'reports_print.title_complaint_attending', 'category' => 'reports_print', 'default_value' => 'COMPLAINT ATTENDING SHEET'],
+            ['key' => 'reports_print.title_daily_work_report', 'category' => 'reports_print', 'default_value' => 'DAILY WORK TIMESHEET & CONVEYANCE'],
+            ['key' => 'reports_print.title_customer_feedback', 'category' => 'reports_print', 'default_value' => 'CUSTOMER FEEDBACK & SATISFACTION FORM'],
+            ['key' => 'reports_print.feedback_company_title', 'category' => 'reports_print', 'default_value' => 'SUN ON EARTH SOLAR TECHNOLOGIES'],
+
+            // 10b. Form Titles & Section Headings
+            ['key' => 'form_sections.service_report.title', 'category' => 'form_sections', 'default_value' => 'Solar Service & Maintenance Report'],
+            ['key' => 'form_sections.service_report.system_details', 'category' => 'form_sections', 'default_value' => 'System Details'],
+            ['key' => 'form_sections.service_report.module_inspection', 'category' => 'form_sections', 'default_value' => 'Module Inspection'],
+            ['key' => 'form_sections.service_report.structure_inspection', 'category' => 'form_sections', 'default_value' => 'Structure Inspection'],
+            ['key' => 'form_sections.service_report.pcu_inspection', 'category' => 'form_sections', 'default_value' => 'PCU / Inverter Inspection'],
+            ['key' => 'form_sections.service_report.battery_inspection', 'category' => 'form_sections', 'default_value' => 'Battery Inspection'],
+            ['key' => 'form_sections.service_report.complaint_details', 'category' => 'form_sections', 'default_value' => 'Complaint / Observation Details'],
+            ['key' => 'form_sections.service_report.remarks', 'category' => 'form_sections', 'default_value' => 'Remarks & Recommendations'],
+            ['key' => 'form_sections.installation_structure.title', 'category' => 'form_sections', 'default_value' => 'Installation: Structure & Module Mounting'],
+            ['key' => 'form_sections.installation_electrical.title', 'category' => 'form_sections', 'default_value' => 'Installation: Electrical & Cabling'],
+            ['key' => 'form_sections.installation_commissioning.title', 'category' => 'form_sections', 'default_value' => 'Installation: Inverter (PCU) & Commissioning'],
+            ['key' => 'form_sections.site_inspection.title', 'category' => 'form_sections', 'default_value' => 'Site Inspection Feasibility Survey'],
+            ['key' => 'form_sections.complaint_attending.title', 'category' => 'form_sections', 'default_value' => 'Complaint Attending Sheet'],
+            ['key' => 'form_sections.daily_work_report.title', 'category' => 'form_sections', 'default_value' => 'Daily Work Report Timesheet'],
+            ['key' => 'form_sections.customer_feedback.title', 'category' => 'form_sections', 'default_value' => 'Customer Feedback & Satisfaction Survey'],
 
             // 11. Login and Authentication Screens
             ['key' => 'auth.welcome_title', 'category' => 'auth_screens', 'default_value' => 'Welcome to Sun on Earth Solar Group'],

@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\FrontendContent;
+use App\Models\ServiceType;
 use App\Services\FrontendContentService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ContentManagerController extends Controller
 {
@@ -109,6 +111,17 @@ class ContentManagerController extends Controller
         })->count();
 
         $previewActive = (bool) session('frontend_content_preview_mode', false);
+        $activeTab = $request->input('tab', 'content');
+
+        $selectedCompany = $selectedCompanyId ? Company::find($selectedCompanyId) : null;
+        $serviceTypes = ServiceType::with('reportTemplate')->orderBy('id')->get();
+
+        $printStates = [];
+        foreach (FrontendContentService::PRINT_SECTIONS as $tplSlug => $tplConfig) {
+            foreach (array_keys($tplConfig['sections']) as $secKey) {
+                $printStates[$tplSlug][$secKey] = FrontendContentService::isPrintEnabled($tplSlug, $secKey, $selectedCompanyId);
+            }
+        }
 
         return view('admin.content_manager.index', [
             'contents' => $contents,
@@ -117,10 +130,15 @@ class ContentManagerController extends Controller
             'statusFilter' => $statusFilter,
             'availableCompanies' => $availableCompanies,
             'selectedCompanyId' => $selectedCompanyId,
+            'selectedCompany' => $selectedCompany,
             'totalCount' => $totalCount,
             'pendingCount' => $pendingCount,
             'customizedCount' => $customizedCount,
             'previewActive' => $previewActive,
+            'activeTab' => $activeTab,
+            'serviceTypes' => $serviceTypes,
+            'printSections' => FrontendContentService::PRINT_SECTIONS,
+            'printStates' => $printStates,
         ]);
     }
 
@@ -235,5 +253,135 @@ class ContentManagerController extends Controller
         ]);
 
         return back()->with('success', "Created company override for '{$key}'. You can now customize it independently.");
+    }
+
+    protected function resolveScopeCompanyId(?string $raw): ?int
+    {
+        if ($raw === null || $raw === '' || $raw === 'global') {
+            return null;
+        }
+        return (int) $raw;
+    }
+
+    public function uploadLogo(Request $request)
+    {
+        $companyId = $this->resolveScopeCompanyId($request->input('company_id'));
+        $this->authorizeAccess($companyId);
+
+        $request->validate([
+            'logo' => ['required', 'image', 'max:4096'],
+        ]);
+
+        if ($companyId !== null) {
+            $company = Company::findOrFail($companyId);
+            if ($company->logo_path && Storage::disk('public')->exists($company->logo_path)) {
+                Storage::disk('public')->delete($company->logo_path);
+            }
+            $path = $request->file('logo')->store('companies/logos', 'public');
+            $company->update(['logo_path' => $path]);
+            FrontendContentService::clearCache($companyId);
+
+            return back()->with('success', "Logo updated for {$company->name}.");
+        }
+
+        $oldPath = FrontendContentService::get('branding.logo_path', '', null);
+        if (!empty($oldPath) && Storage::disk('public')->exists($oldPath)) {
+            Storage::disk('public')->delete($oldPath);
+        }
+        $path = $request->file('logo')->store('cms/logos', 'public');
+        FrontendContentService::upsertAndPublish('branding.logo_path', 'branding', $path, null, auth()->id(), '');
+
+        return back()->with('success', 'Global application logo updated and published.');
+    }
+
+    public function removeLogo(Request $request)
+    {
+        $companyId = $this->resolveScopeCompanyId($request->input('company_id'));
+        $this->authorizeAccess($companyId);
+
+        if ($companyId !== null) {
+            $company = Company::findOrFail($companyId);
+            if ($company->logo_path && Storage::disk('public')->exists($company->logo_path)) {
+                Storage::disk('public')->delete($company->logo_path);
+            }
+            $company->update(['logo_path' => null]);
+            FrontendContentService::clearCache($companyId);
+
+            return back()->with('success', "Logo removed for {$company->name}.");
+        }
+
+        $oldPath = FrontendContentService::get('branding.logo_path', '', null);
+        if (!empty($oldPath) && Storage::disk('public')->exists($oldPath)) {
+            Storage::disk('public')->delete($oldPath);
+        }
+        FrontendContentService::upsertAndPublish('branding.logo_path', 'branding', '', null, auth()->id(), '');
+
+        return back()->with('success', 'Global application logo removed.');
+    }
+
+    public function updateCompanyBranding(Request $request, Company $company)
+    {
+        $this->authorizeAccess($company->id);
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'legal_name' => ['nullable', 'string', 'max:255'],
+            'report_header_info' => ['nullable', 'string', 'max:1000'],
+            'report_footer_info' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $company->update($validated);
+        FrontendContentService::clearCache($company->id);
+
+        return back()->with('success', "Company identity & report header/footer updated for {$company->name}.");
+    }
+
+    public function updateFormName(Request $request, ServiceType $serviceType)
+    {
+        $user = auth()->user();
+        abort_unless($user && $user->canManageContent(), 403, 'Unauthorized.');
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:1000'],
+            'template_name' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $serviceType->update([
+            'name' => $validated['name'],
+            'description' => $validated['description'] ?? $serviceType->description,
+        ]);
+
+        if (!empty($validated['template_name']) && $serviceType->reportTemplate) {
+            $serviceType->reportTemplate->update(['name' => $validated['template_name']]);
+        }
+
+        return back()->with('success', "Form name updated to '{$serviceType->name}'.");
+    }
+
+    public function updatePrintSettings(Request $request)
+    {
+        $companyId = $this->resolveScopeCompanyId($request->input('company_id'));
+        $this->authorizeAccess($companyId);
+
+        $templateSlug = $request->input('template_slug');
+        $sections = FrontendContentService::PRINT_SECTIONS[$templateSlug]['sections'] ?? null;
+        abort_unless($sections !== null, 404, 'Unknown report template.');
+
+        $enabledMap = $request->input('sections', []);
+        foreach (array_keys($sections) as $secKey) {
+            $isEnabled = !empty($enabledMap[$secKey]);
+            FrontendContentService::upsertAndPublish(
+                "print_toggle.{$templateSlug}.{$secKey}",
+                'reports_print',
+                $isEnabled ? '1' : '0',
+                $companyId,
+                auth()->id(),
+                '1'
+            );
+        }
+
+        $label = FrontendContentService::PRINT_SECTIONS[$templateSlug]['label'];
+        return back()->with('success', "Print visibility settings saved & published for {$label}.");
     }
 }

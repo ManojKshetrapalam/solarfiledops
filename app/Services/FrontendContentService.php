@@ -18,11 +18,102 @@ class FrontendContentService
         'headings' => 'Page Headings',
         'form_labels' => 'Form Labels',
         'form_placeholders' => 'Form Placeholders',
+        'form_sections' => 'Form Titles & Sections',
         'buttons' => 'Buttons and Actions',
         'notifications' => 'Notifications and Messages',
         'reports_print' => 'PDF and Printable Reports',
         'auth_screens' => 'Login and Authentication Screens',
         'mobile_labels' => 'Mobile Interface Labels',
+    ];
+
+    public const PRINT_SECTIONS = [
+        'global' => [
+            'label' => 'Global Print Elements',
+            'sections' => [
+                'logo' => 'Company / Application Logo',
+                'header_contact' => 'Company Address, Phone & Email',
+                'customer_details' => 'Customer & Site Information Box',
+                'photos' => 'Uploaded Site Photos',
+                'signatures' => 'Engineer, Client & Admin Signatures',
+                'footer' => 'Report Footer & Timestamp',
+            ],
+        ],
+        'service_report' => [
+            'label' => 'Standard Service / Maintenance Report',
+            'sections' => [
+                'system_details' => 'System Details',
+                'module_inspection' => 'Module Inspection',
+                'structure_inspection' => 'Structure Inspection',
+                'pcu_inspection' => 'PCU / Inverter Inspection',
+                'battery_inspection' => 'Battery Inspection',
+                'complaint_details' => 'Complaint / Observation Details',
+                'remarks' => 'Remarks & Recommendations',
+            ],
+        ],
+        'installation_structure' => [
+            'label' => 'Installation: Structure & Module Mounting',
+            'sections' => [
+                'site_structure' => 'Site & Structure Specifications',
+                'module_mounting' => 'Module Mounting & Alignment',
+                'wind_safety' => 'Wind Safety & Fastening Checklist',
+                'remarks' => 'Structure Remarks & Sign-off',
+            ],
+        ],
+        'installation_electrical' => [
+            'label' => 'Installation: Electrical & Cabling',
+            'sections' => [
+                'earthing_pits' => 'Earthing Pits & Lightning Arrestor',
+                'dc_cabling' => 'DC Cabling & String Wiring',
+                'ac_cabling' => 'AC Cabling & Distribution',
+                'protection_devices' => 'AJB, DCDB & ACDB Protection',
+                'remarks' => 'Electrical Remarks & Sign-off',
+            ],
+        ],
+        'installation_commissioning' => [
+            'label' => 'Installation: Inverter (PCU) & Commissioning',
+            'sections' => [
+                'inverter_setup' => 'Inverter / PCU Configuration',
+                'battery_commissioning' => 'Battery Bank Commissioning',
+                'testing_results' => 'Pre-Commissioning & Load Testing',
+                'handover_remarks' => 'Commissioning Remarks & Handover',
+            ],
+        ],
+        'site_inspection' => [
+            'label' => 'Site Inspection Feasibility Survey',
+            'sections' => [
+                'contact_directory' => 'Site Contact Directory',
+                'eb_meters' => 'EB Sanction & Meter Details',
+                'load_calculation' => 'Day / Night Load & Conduit Sizing',
+                'rooftop_logistics' => 'Rooftop & Lifting Logistics',
+                'remarks' => 'Surveyor Remarks',
+            ],
+        ],
+        'complaint_attending' => [
+            'label' => 'Complaint Attending Sheet',
+            'sections' => [
+                'complaint_intake' => 'Complaint Intake & Fault Details',
+                'action_taken' => '5-Point Action Record',
+                'spares_replaced' => 'Spares / Components Replaced',
+                'health_check' => '9-Point Post-Attending Health Check',
+                'handover' => 'Client Handover & Remarks',
+            ],
+        ],
+        'daily_work_report' => [
+            'label' => 'Daily Work Report Timesheet',
+            'sections' => [
+                'shift_details' => 'Shift & Personnel Details',
+                'hourly_log' => 'Hourly Activity Log',
+                'meals_conveyance' => 'Meal Allowances & Conveyance Claim',
+                'remarks' => 'Daily Summary Remarks',
+            ],
+        ],
+        'customer_feedback' => [
+            'label' => 'Customer Feedback & Satisfaction Survey',
+            'sections' => [
+                'rating_matrix' => 'Service & Quality Rating Matrix',
+                'customer_comments' => 'Customer Comments & Suggestions',
+            ],
+        ],
     ];
 
     /**
@@ -302,5 +393,102 @@ class FrontendContentService
         }
 
         return self::getDictionary($companyId, $isPreview);
+    }
+
+    /**
+     * Check whether a print section or element is enabled for a given template and company.
+     */
+    public static function isPrintEnabled(string $templateSlug, string $sectionKey, ?int $companyId = null): bool
+    {
+        $specificKey = "print_toggle.{$templateSlug}.{$sectionKey}";
+        $specific = self::get($specificKey, '__UNSET__', $companyId);
+        if ($specific !== '__UNSET__') {
+            return $specific === '1' || $specific === 'true';
+        }
+
+        $globalKey = "print_toggle.global.{$sectionKey}";
+        $global = self::get($globalKey, '__UNSET__', $companyId);
+        if ($global !== '__UNSET__') {
+            return $global === '1' || $global === 'true';
+        }
+
+        return true;
+    }
+
+    /**
+     * Resolve logo URL for a company or the global application.
+     */
+    public static function getLogoUrl(?int $companyId = null): ?string
+    {
+        if ($companyId !== null) {
+            $companyLogo = DB::table('companies')->where('id', $companyId)->value('logo_path');
+            if (!empty($companyLogo)) {
+                return asset('storage/' . $companyLogo);
+            }
+        }
+
+        $cmsLogo = self::get('branding.logo_path', '', $companyId);
+        if (!empty($cmsLogo)) {
+            return asset('storage/' . $cmsLogo);
+        }
+
+        return null;
+    }
+
+    /**
+     * Create or update a CMS key and publish it immediately.
+     */
+    public static function upsertAndPublish(
+        string $key,
+        string $category,
+        string $value,
+        ?int $companyId,
+        int $userId,
+        ?string $defaultValue = null
+    ): FrontendContent {
+        return DB::transaction(function () use ($key, $category, $value, $companyId, $userId, $defaultValue) {
+            $query = FrontendContent::where('key', $key);
+            if ($companyId === null) {
+                $query->whereNull('company_id');
+            } else {
+                $query->where('company_id', $companyId);
+            }
+            $content = $query->first();
+
+            if (!$content) {
+                $content = FrontendContent::create([
+                    'key' => $key,
+                    'category' => $category,
+                    'default_value' => $defaultValue ?? $value,
+                    'custom_value' => $value,
+                    'published_value' => $value,
+                    'company_id' => $companyId,
+                    'last_modified_by' => $userId,
+                    'published_by' => $userId,
+                    'published_at' => now(),
+                ]);
+            } else {
+                $oldValue = $content->published_value ?? $content->default_value;
+                $content->update([
+                    'custom_value' => $value,
+                    'published_value' => $value,
+                    'last_modified_by' => $userId,
+                    'published_by' => $userId,
+                    'published_at' => now(),
+                ]);
+
+                FrontendContentHistory::create([
+                    'frontend_content_id' => $content->id,
+                    'action' => 'published',
+                    'old_value' => $oldValue,
+                    'new_value' => $value,
+                    'user_id' => $userId,
+                ]);
+            }
+
+            self::clearCache($companyId);
+
+            return $content;
+        });
     }
 }

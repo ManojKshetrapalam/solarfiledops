@@ -114,6 +114,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 // Standalone CMS Module (accessible at /cms, separate from operations dashboard)
 Route::prefix('cms')->name('cms.')->middleware(['auth', 'content_manager'])->group(function () {
     Route::get('/', [ContentManagerController::class, 'index'])->name('index');
+    Route::post('/logo', [ContentManagerController::class, 'uploadLogo'])->name('logo.upload');
+    Route::delete('/logo', [ContentManagerController::class, 'removeLogo'])->name('logo.remove');
+    Route::patch('/company/{company}/branding', [ContentManagerController::class, 'updateCompanyBranding'])->name('company.branding');
+    Route::patch('/forms/{serviceType}', [ContentManagerController::class, 'updateFormName'])->name('forms.update');
+    Route::post('/print-settings', [ContentManagerController::class, 'updatePrintSettings'])->name('print.update');
     Route::patch('/{content}', [ContentManagerController::class, 'update'])->name('update');
     Route::post('/{content}/publish', [ContentManagerController::class, 'publish'])->name('publish');
     Route::post('/publish-all', [ContentManagerController::class, 'publishAll'])->name('publish-all');

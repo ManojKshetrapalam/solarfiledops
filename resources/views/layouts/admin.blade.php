@@ -11,15 +11,19 @@
         
         <!-- Logo / Title -->
         <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800 bg-slate-950/60">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center text-slate-950 font-black shadow-md shadow-amber-500/20">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="text-white font-bold text-base leading-tight tracking-tight">Sun on Earth</h1>
-                    <p class="text-[10px] text-amber-400 font-semibold tracking-wider uppercase">Solar Group</p>
+            <div class="flex items-center gap-3 min-w-0">
+                @if($logoUrl = app_logo_url())
+                    <img src="{{ $logoUrl }}" alt="@content('branding.app_name', 'Sun on Earth')" class="w-9 h-9 rounded-xl object-contain bg-white p-0.5 shrink-0 shadow-md">
+                @else
+                    <div class="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center text-slate-950 font-black shadow-md shadow-amber-500/20 shrink-0">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </div>
+                @endif
+                <div class="min-w-0">
+                    <h1 class="text-white font-bold text-base leading-tight tracking-tight truncate">@content('branding.app_name', 'Sun on Earth')</h1>
+                    <p class="text-[10px] text-amber-400 font-semibold tracking-wider uppercase truncate">@content('branding.tagline', 'Solar Group')</p>
                 </div>
             </div>
             <button @click="sidebarOpen = false" class="lg:hidden text-slate-400 hover:text-white">✕</button>

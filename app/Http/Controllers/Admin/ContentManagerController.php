@@ -350,6 +350,7 @@ class ContentManagerController extends Controller
         $serviceType->update([
             'name' => $validated['name'],
             'description' => $validated['description'] ?? $serviceType->description,
+            'is_active' => $request->boolean('is_active'),
         ]);
 
         if (!empty($validated['template_name']) && $serviceType->reportTemplate) {

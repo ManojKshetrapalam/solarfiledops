@@ -33,6 +33,7 @@
     @endphp
     <!-- Official Document Header -->
     <div class="border-2 border-slate-900 p-3 mb-3 text-center relative">
+        @if(print_enabled('customer_feedback', 'job_number', $reportCompanyId))
         <div class="absolute top-3 right-3 text-right text-[10px]">
             @if($report->service)
                 <p class="font-mono font-bold text-xs">JOB: #{{ $report->service->service_number }}</p>
@@ -40,6 +41,7 @@
                 <p class="font-mono font-bold text-xs">NO: {{ $report->report_number }}</p>
             @endif
         </div>
+        @endif
 
         @if($fbLogoUrl)
             <img src="{{ $fbLogoUrl }}" alt="{{ $report->company?->name }}" class="h-12 max-w-[140px] object-contain mx-auto mb-1.5">

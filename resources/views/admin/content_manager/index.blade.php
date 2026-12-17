@@ -491,13 +491,25 @@
                         @csrf
                         @method('PATCH')
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
                                 <span class="font-mono text-[11px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded">{{ $st->code }}</span>
-                                <span class="text-[11px] text-slate-500">Template: <strong class="text-slate-700">{{ $st->report_template_slug }}</strong></span>
+                                <span class="text-[11px] bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded">
+                                    Opens Form Template: <strong class="font-mono">{{ $st->report_template_slug ?: 'service_report' }}</strong>
+                                </span>
+                                @if(!$st->is_active)
+                                    <span class="text-[10px] font-bold uppercase bg-slate-200 text-slate-600 px-2 py-0.5 rounded">Hidden in Dispatch</span>
+                                @endif
                             </div>
-                            <button type="submit" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold">
-                                Save Form Name
-                            </button>
+                            <div class="flex items-center gap-3">
+                                <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+                                    <input type="checkbox" name="is_active" value="1" {{ $st->is_active ? 'checked' : '' }}
+                                           class="rounded border-slate-300 text-amber-500 focus:ring-amber-500">
+                                    <span>Active in Dispatch</span>
+                                </label>
+                                <button type="submit" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold">
+                                    Save Form Name
+                                </button>
+                            </div>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div>

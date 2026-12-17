@@ -282,12 +282,21 @@ class FrontendContentManagerTest extends TestCase
         $this->actingAs($superAdmin)->patch(route('cms.forms.update', $serviceType->id), [
             'name' => 'Annual Preventive Checkup',
             'description' => 'Updated checkup form',
+            'is_active' => '1',
         ])->assertRedirect();
 
         $serviceType->refresh();
         $this->assertEquals('Annual Preventive Checkup', $serviceType->name);
+        $this->assertTrue($serviceType->is_active);
         $this->assertEquals($originalCode, $serviceType->code);
         $this->assertEquals($originalSlug, $serviceType->report_template_slug);
+
+        // Toggle inactive in dispatch
+        $this->actingAs($superAdmin)->patch(route('cms.forms.update', $serviceType->id), [
+            'name' => 'Annual Preventive Checkup',
+            'description' => 'Updated checkup form',
+        ])->assertRedirect();
+        $this->assertFalse($serviceType->fresh()->is_active);
     }
 
     public function test_cms_print_toggles_hide_disabled_sections_from_print_view(): void
@@ -324,5 +333,25 @@ class FrontendContentManagerTest extends TestCase
         $response->assertStatus(200);
         $response->assertDontSee('1. Solar Module Inspection');
         $response->assertSee('2. Structure Inspection');
+        $response->assertSee('NO: TST-PRT-0001');
+
+        // Disable job_number in global print controls
+        $this->actingAs($superAdmin)->post(route('cms.print.update'), [
+            'company_id' => 'global',
+            'template_slug' => 'global',
+            'sections' => [
+                'logo' => '1',
+                'header_contact' => '1',
+                'customer_details' => '1',
+                'photos' => '1',
+                'signatures' => '1',
+                'footer' => '1',
+            ],
+        ])->assertRedirect();
+
+        $this->assertFalse(print_enabled('service_report', 'job_number', $company->id));
+        $hiddenJobResponse = $this->actingAs($superAdmin)->get(route('admin.reports.print', $report->id));
+        $hiddenJobResponse->assertStatus(200);
+        $hiddenJobResponse->assertDontSee('NO: TST-PRT-0001');
     }
 }

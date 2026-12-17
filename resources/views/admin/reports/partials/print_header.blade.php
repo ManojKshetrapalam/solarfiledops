@@ -25,10 +25,12 @@
         @if(!empty($srTitle))
             <span class="sr-only">{!! str_replace(['<', '>'], ['&lt;', '&gt;'], $srTitle) !!}</span>
         @endif
-        @if($report->service)
-            <p class="font-mono font-bold text-xs mt-1">{{ frontend_content('reports_print.job_number', 'Job #', $companyId) }}: #{{ $report->service->service_number }}</p>
-        @else
-            <p class="font-mono font-bold text-xs mt-1">NO: {{ $report->report_number }}</p>
+        @if(print_enabled($tplSlug, 'job_number', $companyId))
+            @if($report->service)
+                <p class="font-mono font-bold text-xs mt-1">{{ frontend_content('reports_print.job_number', 'Job #', $companyId) }}: #{{ $report->service->service_number }}</p>
+            @else
+                <p class="font-mono font-bold text-xs mt-1">NO: {{ $report->report_number }}</p>
+            @endif
         @endif
     </div>
 </div>

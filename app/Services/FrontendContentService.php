@@ -31,6 +31,7 @@ class FrontendContentService
             'label' => 'Global Print Elements',
             'sections' => [
                 'logo' => 'Company / Application Logo',
+                'job_number' => 'Job / Report Number',
                 'header_contact' => 'Company Address, Phone & Email',
                 'customer_details' => 'Customer & Site Information Box',
                 'photos' => 'Uploaded Site Photos',

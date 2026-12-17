@@ -329,6 +329,9 @@
                                         <button type="submit" class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition-all shadow-sm">
                                             Save Draft
                                         </button>
+                                        <button type="submit" name="publish_now" value="1" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition-all shadow-sm">
+                                            Save &amp; Publish
+                                        </button>
                             </form>
 
                             @if($isPending)

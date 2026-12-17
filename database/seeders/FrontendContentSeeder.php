@@ -129,6 +129,63 @@ class FrontendContentSeeder extends Seeder
             ['key' => 'form_sections.daily_work_report.title', 'category' => 'form_sections', 'default_value' => 'Daily Work Report Timesheet'],
             ['key' => 'form_sections.customer_feedback.title', 'category' => 'form_sections', 'default_value' => 'Customer Feedback & Satisfaction Survey'],
 
+            // 10c. Detailed Form & Report Section/Field Wordings (Shared across Forms, Review & Print)
+            ['key' => 'form_sections.service_report.test_conducted_banner', 'category' => 'form_sections', 'default_value' => 'Test Conducted & Inspection Details'],
+            ['key' => 'form_sections.service_report.customer_address', 'category' => 'form_labels', 'default_value' => 'Customer Name & Address'],
+            ['key' => 'form_sections.service_report.service_date_time', 'category' => 'form_labels', 'default_value' => 'Service Date & Time'],
+            ['key' => 'form_sections.service_report.system_capacity', 'category' => 'form_labels', 'default_value' => 'System Capacity Installed'],
+            ['key' => 'form_sections.service_report.installation_date', 'category' => 'form_labels', 'default_value' => 'Date of Installation'],
+            ['key' => 'form_sections.service_report.contact_phones', 'category' => 'form_labels', 'default_value' => 'Contact Phones'],
+
+            // Installation Structure
+            ['key' => 'form_sections.installation_structure.banner', 'category' => 'form_sections', 'default_value' => 'Structure & Module Mounting Specifications'],
+            ['key' => 'form_sections.installation_structure.material_receipt', 'category' => 'form_sections', 'default_value' => 'Solar Modules & Material Receipt'],
+            ['key' => 'form_sections.installation_structure.structure_assembly', 'category' => 'form_sections', 'default_value' => 'Structure Assembly & Alignment'],
+            ['key' => 'form_sections.installation_structure.module_mounting', 'category' => 'form_sections', 'default_value' => 'Module Mounting & Wind Safety'],
+            ['key' => 'form_sections.installation_structure.milestones', 'category' => 'form_sections', 'default_value' => 'Milestones Completed & Quality Verification'],
+
+            // Installation Electrical
+            ['key' => 'form_sections.installation_electrical.banner', 'category' => 'form_sections', 'default_value' => 'Earthing, Cabling & Electrical Distribution Work'],
+            ['key' => 'form_sections.installation_electrical.earthing', 'category' => 'form_sections', 'default_value' => 'Earthing System & Measured Resistance'],
+            ['key' => 'form_sections.installation_electrical.ajb', 'category' => 'form_sections', 'default_value' => 'AJB & String Array Configuration'],
+            ['key' => 'form_sections.installation_electrical.cabling', 'category' => 'form_sections', 'default_value' => 'DC & AC Cabling Work'],
+            ['key' => 'form_sections.installation_electrical.dcdb_acdb', 'category' => 'form_sections', 'default_value' => 'DCDB, ACDB & Protection Devices'],
+
+            // Installation Commissioning
+            ['key' => 'form_sections.installation_commissioning.banner', 'category' => 'form_sections', 'default_value' => 'Plant / System Installation & Commissioning'],
+            ['key' => 'form_sections.installation_commissioning.pcu', 'category' => 'form_sections', 'default_value' => 'Power Conditioning Unit (PCU / Inverter)'],
+            ['key' => 'form_sections.installation_commissioning.battery', 'category' => 'form_sections', 'default_value' => 'Battery Bank Installation'],
+            ['key' => 'form_sections.installation_commissioning.checklist', 'category' => 'form_sections', 'default_value' => 'Works Completed & Pending Checklist'],
+
+            // Site Inspection
+            ['key' => 'form_sections.site_inspection.banner', 'category' => 'form_sections', 'default_value' => 'Site Survey Measurements & Technical Infrastructure'],
+            ['key' => 'form_sections.site_inspection.contacts', 'category' => 'form_sections', 'default_value' => 'Site Contacts & Authorized Persons'],
+            ['key' => 'form_sections.site_inspection.eb_meters', 'category' => 'form_sections', 'default_value' => 'EB Sanctioned Load, Meters & Consumption'],
+            ['key' => 'form_sections.site_inspection.cabling_conduits', 'category' => 'form_sections', 'default_value' => 'Cabling & Conduit Piping Requirements'],
+            ['key' => 'form_sections.site_inspection.earthing_rooftop', 'category' => 'form_sections', 'default_value' => 'Earthing, Rooms & Rooftop Logistics'],
+
+            // Complaint Attending
+            ['key' => 'form_sections.complaint_attending.banner', 'category' => 'form_sections', 'default_value' => 'Complaint Intake & Technical Rectification Details'],
+            ['key' => 'form_sections.complaint_attending.fault_details', 'category' => 'form_sections', 'default_value' => 'Reported Fault / Breakdown Details'],
+            ['key' => 'form_sections.complaint_attending.attended_work', 'category' => 'form_sections', 'default_value' => 'Attended Work & Spares Replaced'],
+            ['key' => 'form_sections.complaint_attending.health_check', 'category' => 'form_sections', 'default_value' => '9-Point Complete Solar Plant Health Check'],
+
+            // Daily Work Report
+            ['key' => 'form_sections.daily_work_report.banner', 'category' => 'form_sections', 'default_value' => 'Daily Activities Log & Travel Expense Voucher'],
+            ['key' => 'form_sections.daily_work_report.hourly_log', 'category' => 'form_sections', 'default_value' => 'Hourly Work Activity Log'],
+            ['key' => 'form_sections.daily_work_report.conveyance_meals', 'category' => 'form_sections', 'default_value' => 'Conveyance & Meal Expenses'],
+            ['key' => 'form_sections.daily_work_report.work_summary', 'category' => 'form_sections', 'default_value' => 'Day Work Summary'],
+
+            // Customer Feedback
+            ['key' => 'form_sections.customer_feedback.sec1', 'category' => 'form_sections', 'default_value' => '1. CUSTOMER & PROJECT DETAILS'],
+            ['key' => 'form_sections.customer_feedback.sec2', 'category' => 'form_sections', 'default_value' => '2. YOUR EXPERIENCE'],
+            ['key' => 'form_sections.customer_feedback.sec3', 'category' => 'form_sections', 'default_value' => '3. SOLAR SYSTEM FEEDBACK'],
+            ['key' => 'form_sections.customer_feedback.sec4', 'category' => 'form_sections', 'default_value' => '4. SERVICE / COMPLAINT FEEDBACK'],
+            ['key' => 'form_sections.customer_feedback.sec5', 'category' => 'form_sections', 'default_value' => '5. CUSTOMER COMMENTS & SUGGESTIONS'],
+            ['key' => 'form_sections.customer_feedback.sec6', 'category' => 'form_sections', 'default_value' => '6. OVERALL RATING & RECOMMENDATION'],
+            ['key' => 'form_sections.customer_feedback.sec7', 'category' => 'form_sections', 'default_value' => '7. CUSTOMER CONFIRMATION'],
+            ['key' => 'form_sections.customer_feedback.office_use', 'category' => 'form_sections', 'default_value' => 'FOR OFFICE USE'],
+
             // 11. Login and Authentication Screens
             ['key' => 'auth.welcome_title', 'category' => 'auth_screens', 'default_value' => 'Welcome to Sun on Earth Solar Group'],
             ['key' => 'auth.login_subtitle', 'category' => 'auth_screens', 'default_value' => 'Sign in to access your field management workspace'],

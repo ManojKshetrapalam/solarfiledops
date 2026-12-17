@@ -74,14 +74,14 @@
     <!-- SITE FEASIBILITY & POWER SPECIFICATIONS -->
     <div class="border border-slate-900 mb-4">
         <div class="bg-slate-900 text-white px-3 py-1 font-bold text-xs uppercase tracking-wider">
-            Site Survey Measurements & Technical Infrastructure
+            {{ frontend_content('form_sections.site_inspection.banner', 'Site Survey Measurements & Technical Infrastructure', $reportCompanyId) }}
         </div>
 
         <div class="p-3 space-y-3">
             <!-- 1. Contacts & Site Directory -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    1. Site Contacts & Authorized Persons
+                    1. {{ frontend_content('form_sections.site_inspection.contacts', 'Site Contacts & Authorized Persons', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]">
                     <div class="border border-slate-200 p-2 rounded bg-slate-50">
@@ -112,7 +112,7 @@
             <!-- 2. Power Requirements & EB Sanctioned Meters -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    2. Power Requirements & Electricity Board (EB) Meters
+                    2. {{ frontend_content('form_sections.site_inspection.eb_meters', 'Power Requirements & Electricity Board (EB) Meters', $reportCompanyId) }}
                 </h3>
                 <p class="text-[11px] mb-1.5"><strong class="text-slate-700">Solar Requirement / Capacity Proposal:</strong> {{ $sections['power_req_meters']['solar_req_details'] ?? '—' }}</p>
 
@@ -143,7 +143,7 @@
             <!-- 3. Cabling & Conduit Runways -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    3. Cabling & Conduit Infrastructure Estimates
+                    3. {{ frontend_content('form_sections.site_inspection.cabling_conduits', 'Cabling & Conduit Infrastructure Estimates', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-2 gap-2 text-[10px]">
                     <div>
@@ -172,7 +172,7 @@
             <!-- 4. Rooftop & Transport Logistics -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    4. Rooftop Condition, Earthing & Logistics
+                    4. {{ frontend_content('form_sections.site_inspection.earthing_rooftop', 'Rooftop Condition, Earthing & Logistics', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-4 gap-2 text-[10px]">
                     <div><span class="text-slate-500 block text-[9px]">Roof Type:</span> <strong>{{ $sections['rooftop_logistics']['roof_type'] ?? '—' }}</strong></div>

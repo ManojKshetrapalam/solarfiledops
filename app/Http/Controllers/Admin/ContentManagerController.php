@@ -155,6 +155,11 @@ class ContentManagerController extends Controller
 
         FrontendContentService::saveDraft($content->id, $cleanValue, auth()->id());
 
+        if ($request->boolean('publish_now')) {
+            FrontendContentService::publish($content->id, auth()->id());
+            return back()->with('success', "Saved and published '{$content->key}' live! All new and previous reports now reflect this wording.");
+        }
+
         return back()->with('success', "Draft saved for key '{$content->key}'. Click Publish or toggle Preview to verify.");
     }
 

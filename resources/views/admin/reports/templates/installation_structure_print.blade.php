@@ -75,14 +75,14 @@
     <!-- STRUCTURE INSPECTION DETAILS -->
     <div class="border border-slate-900 mb-4">
         <div class="bg-slate-900 text-white px-3 py-1 font-bold text-xs uppercase tracking-wider">
-            Structure & Module Mounting Specifications
+            {{ frontend_content('form_sections.installation_structure.banner', 'Structure & Module Mounting Specifications', $reportCompanyId) }}
         </div>
 
         <div class="p-3 space-y-3">
             <!-- 1. Panels Material Receipt -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    1. Solar Modules & Material Receipt
+                    1. {{ frontend_content('form_sections.installation_structure.material_receipt', 'Solar Modules & Material Receipt', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-4 gap-2">
                     <div><span class="text-slate-500 block text-[10px]">Total Received:</span> <strong>{{ $sections['panels_delivery']['panels_received'] ?? '—' }}</strong></div>
@@ -98,7 +98,7 @@
             <!-- 2. Structure Installation Details -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    2. Structure Assembly & Alignment
+                    2. {{ frontend_content('form_sections.installation_structure.structure_assembly', 'Structure Assembly & Alignment', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-4 gap-2">
                     <div><span class="text-slate-500 block text-[10px]">Structure Material:</span> <strong>{{ $sections['structure_installation']['structure_material'] ?? '—' }}</strong></div>
@@ -116,7 +116,7 @@
             <!-- 3. Module Mounting & Wind Safety -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    3. Module Mounting & Wind Safety
+                    3. {{ frontend_content('form_sections.installation_structure.module_mounting', 'Module Mounting & Wind Safety', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-4 gap-2">
                     <div><span class="text-slate-500 block text-[10px]">Total Installed:</span> <strong>{{ $sections['module_mounting']['modules_installed'] ?? '—' }}</strong></div>
@@ -133,7 +133,7 @@
             <!-- 4. Quality Checklist & Milestones -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    4. Milestones Completed & Quality Verification
+                    4. {{ frontend_content('form_sections.installation_structure.milestones', 'Milestones Completed & Quality Verification', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-2 gap-2 text-[11px]">
                     <ul class="list-disc list-inside space-y-0.5 text-slate-800">

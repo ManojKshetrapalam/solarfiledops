@@ -67,14 +67,14 @@
     <!-- DAILY WORK ACTIVITIES & EXPENSES -->
     <div class="border border-slate-900 mb-4">
         <div class="bg-slate-900 text-white px-3 py-1 font-bold text-xs uppercase tracking-wider">
-            Daily Activities Log & Travel Expense Voucher
+            {{ frontend_content('form_sections.daily_work_report.banner', 'Daily Activities Log & Travel Expense Voucher', $reportCompanyId) }}
         </div>
 
         <div class="p-3 space-y-3">
             <!-- 1. Hourly Log Table -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    1. Hourly Work Activity Log
+                    1. {{ frontend_content('form_sections.daily_work_report.hourly_log', 'Hourly Work Activity Log', $reportCompanyId) }}
                 </h3>
                 <table class="w-full text-left text-[10px] border border-slate-200">
                     <thead class="bg-slate-100 font-bold uppercase text-[9px] text-slate-600">
@@ -116,7 +116,7 @@
             <!-- 2. Conveyance & Meals Claims -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    2. Conveyance & Meal Expenses
+                    2. {{ frontend_content('form_sections.daily_work_report.conveyance_meals', 'Conveyance & Meal Expenses', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-2 gap-4 text-[10px]">
                     <div class="border border-slate-200 p-2 rounded bg-slate-50/50">
@@ -150,7 +150,7 @@
             <!-- 3. Work Summary -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    3. Day Work Summary
+                    3. {{ frontend_content('form_sections.daily_work_report.work_summary', 'Day Work Summary', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-3 gap-2 text-[10px]">
                     <div><span class="text-slate-500 block text-[9px]">Allocated:</span> {{ $sections['work_summary_signoff']['work_allocated'] ?? '—' }}</div>

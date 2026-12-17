@@ -74,14 +74,14 @@
     <!-- COMPLAINT & ATTENDED WORK SPECIFICATIONS -->
     <div class="border border-slate-900 mb-4">
         <div class="bg-slate-900 text-white px-3 py-1 font-bold text-xs uppercase tracking-wider">
-            Complaint Intake & Technical Rectification Details
+            {{ frontend_content('form_sections.complaint_attending.banner', 'Complaint Intake & Technical Rectification Details', $reportCompanyId) }}
         </div>
 
         <div class="p-3 space-y-3">
             <!-- 1. Complaint Intake Record -->
             <div class="border-b border-slate-200 pb-2">
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 mb-1">
-                    1. Reported Fault / Breakdown Details
+                    1. {{ frontend_content('form_sections.complaint_attending.fault_details', 'Reported Fault / Breakdown Details', $reportCompanyId) }}
                 </h3>
                 <div class="bg-slate-50 p-2 rounded border border-slate-200">
                     <div class="flex justify-between text-[11px] mb-1">
@@ -104,7 +104,7 @@
             <!-- 2. Work Done & Spares Replaced -->
             <div class="border-b border-slate-200 pb-2">
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 mb-1">
-                    2. Corrective Actions Performed & Spares
+                    2. {{ frontend_content('form_sections.complaint_attending.attended_work', 'Corrective Actions Performed & Spares', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-2 gap-3 text-[10px]">
                     <div>
@@ -132,7 +132,7 @@
             <!-- 3. 9-Point Plant Health Checklist -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 mb-1">
-                    3. 9-Point Post-Attending Plant Health Check
+                    3. {{ frontend_content('form_sections.complaint_attending.health_check', '9-Point Post-Attending Plant Health Check', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-3 gap-1.5 text-[10px]">
                     @php

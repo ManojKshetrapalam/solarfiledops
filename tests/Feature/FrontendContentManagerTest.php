@@ -3,9 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\Company;
+use App\Models\Customer;
 use App\Models\FrontendContent;
 use App\Models\Report;
+use App\Models\Service;
 use App\Models\ServiceType;
+use App\Models\Site;
 use App\Models\User;
 use App\Services\FrontendContentService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -353,5 +356,61 @@ class FrontendContentManagerTest extends TestCase
         $hiddenJobResponse = $this->actingAs($superAdmin)->get(route('admin.reports.print', $report->id));
         $hiddenJobResponse->assertStatus(200);
         $hiddenJobResponse->assertDontSee('NO: TST-PRT-0001');
+    }
+
+    public function test_cms_wording_change_updates_both_new_forms_and_previous_reports(): void
+    {
+        $superAdmin = User::where('role', 'super_admin')->firstOrFail();
+        $company = Company::firstOrFail();
+        $engineer = User::where('role', 'engineer')->firstOrFail();
+
+        // Create a previously approved report and a draft report
+        $previousReport = Report::create([
+            'report_number' => 'OLD-REP-0001',
+            'company_id' => $company->id,
+            'engineer_id' => $engineer->id,
+            'status' => 'approved',
+        ]);
+
+        $service = Service::create([
+            'service_number' => 'SRV-TST-0002',
+            'company_id' => $company->id,
+            'customer_id' => Customer::firstOrFail()->id,
+            'site_id' => Site::firstOrFail()->id,
+            'service_type_id' => ServiceType::firstOrFail()->id,
+            'assigned_engineer_id' => $engineer->id,
+            'status' => 'in_progress',
+            'scheduled_date' => now()->toDateString(),
+        ]);
+
+        $draftReport = Report::create([
+            'report_number' => 'NEW-REP-0002',
+            'service_id' => $service->id,
+            'company_id' => $company->id,
+            'engineer_id' => $engineer->id,
+            'status' => 'draft',
+        ]);
+
+        $content = FrontendContent::where('key', 'form_sections.service_report.module_inspection')
+            ->whereNull('company_id')
+            ->firstOrFail();
+
+        // Save & Publish in 1 click via CMS
+        $this->actingAs($superAdmin)->patch(route('cms.update', $content->id), [
+            'custom_value' => 'PV Array Health Inspection',
+            'publish_now' => '1',
+        ])->assertRedirect();
+
+        // Previous approved report print view reflects the new wording
+        $this->actingAs($superAdmin)
+            ->get(route('admin.reports.print', $previousReport->id))
+            ->assertOk()
+            ->assertSee('1. PV Array Health Inspection');
+
+        // Engineer form reflects the new wording
+        $this->actingAs($engineer)
+            ->get(route('engineer.reports.edit', $draftReport->id))
+            ->assertOk()
+            ->assertSee('Step 3: PV Array Health Inspection');
     }
 }

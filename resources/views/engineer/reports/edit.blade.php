@@ -129,7 +129,7 @@
         <div x-show="currentStep === 2" class="space-y-4">
             <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
                 <div class="border-b border-slate-100 pb-3">
-                    <h3 class="text-sm font-bold text-slate-900">Step 2: System Details</h3>
+                    <h3 class="text-sm font-bold text-slate-900">Step 2: {{ frontend_content('form_sections.service_report.system_details', 'System Details', $report->company_id) }}</h3>
                     <p class="text-xs text-slate-500">Record plant installation metrics and commissioned capacity.</p>
                 </div>
 
@@ -164,7 +164,7 @@
         <div x-show="currentStep === 3" class="space-y-4">
             <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
                 <div class="border-b border-slate-100 pb-3">
-                    <h3 class="text-sm font-bold text-slate-900">Step 3: Solar Module Inspection & Testing</h3>
+                    <h3 class="text-sm font-bold text-slate-900">Step 3: {{ frontend_content('form_sections.service_report.module_inspection', 'Solar Module Inspection & Testing', $report->company_id) }}</h3>
                     <p class="text-xs text-slate-500">Record PV panel physical condition, meter readings, and cleaning status.</p>
                 </div>
 
@@ -252,7 +252,7 @@
         <div x-show="currentStep === 4" class="space-y-4">
             <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
                 <div class="border-b border-slate-100 pb-3">
-                    <h3 class="text-sm font-bold text-slate-900">Step 4: Structure Inspection</h3>
+                    <h3 class="text-sm font-bold text-slate-900">Step 4: {{ frontend_content('form_sections.service_report.structure_inspection', 'Structure Inspection', $report->company_id) }}</h3>
                     <p class="text-xs text-slate-500">Inspect mounting structure rigidity, materials, galvanizing, and fastener torque.</p>
                 </div>
 
@@ -295,7 +295,7 @@
         <div x-show="currentStep === 5" class="space-y-4">
             <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
                 <div class="border-b border-slate-100 pb-3">
-                    <h3 class="text-sm font-bold text-slate-900">Step 5: Power Conditioning Unit (PCU / Inverter)</h3>
+                    <h3 class="text-sm font-bold text-slate-900">Step 5: {{ frontend_content('form_sections.service_report.pcu_inspection', 'Power Conditioning Unit (PCU / Inverter)', $report->company_id) }}</h3>
                     <p class="text-xs text-slate-500">Record inverter 3-phase output voltages, solar readings, and operating condition.</p>
                 </div>
 
@@ -384,7 +384,7 @@
         <div x-show="currentStep === 6" class="space-y-4">
             <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
                 <div class="border-b border-slate-100 pb-3">
-                    <h3 class="text-sm font-bold text-slate-900">Step 6: Battery Bank Inspection</h3>
+                    <h3 class="text-sm font-bold text-slate-900">Step 6: {{ frontend_content('form_sections.service_report.battery_inspection', 'Battery Bank Inspection', $report->company_id) }}</h3>
                     <p class="text-xs text-slate-500">Record battery bank health, electrolyte levels, and connector integrity.</p>
                 </div>
 
@@ -476,7 +476,7 @@
         <div x-show="currentStep === 7" class="space-y-4">
             <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
                 <div class="border-b border-slate-100 pb-3">
-                    <h3 class="text-sm font-bold text-slate-900">Step 7: Customer Complaint & Breakdown Record</h3>
+                    <h3 class="text-sm font-bold text-slate-900">Step 7: {{ frontend_content('form_sections.service_report.complaint_details', 'Customer Complaint & Breakdown Record', $report->company_id) }}</h3>
                     <p class="text-xs text-slate-500">If attending a complaint or repair call, record reported fault and rectification actions.</p>
                 </div>
 
@@ -498,7 +498,7 @@
         <div x-show="currentStep === 8" class="space-y-4">
             <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
                 <div class="border-b border-slate-100 pb-3">
-                    <h3 class="text-sm font-bold text-slate-900">Step 8: General Remarks & Sign-Off</h3>
+                    <h3 class="text-sm font-bold text-slate-900">Step 8: {{ frontend_content('form_sections.service_report.remarks', 'General Remarks & Sign-Off', $report->company_id) }}</h3>
                     <p class="text-xs text-slate-500">Record overall plant health notes and customer representative identity.</p>
                 </div>
 

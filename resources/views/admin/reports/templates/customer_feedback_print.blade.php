@@ -63,7 +63,7 @@
     <!-- 1. CUSTOMER & PROJECT DETAILS -->
     <div class="border border-slate-900 mb-3">
         <div class="bg-slate-900 text-white px-2.5 py-1 font-bold text-[10px] uppercase tracking-wider">
-            1. CUSTOMER & PROJECT DETAILS
+            {{ frontend_content('form_sections.customer_feedback.sec1', '1. CUSTOMER & PROJECT DETAILS', $reportCompanyId) }}
         </div>
         <div class="p-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[10px]">
             <div class="flex items-baseline">
@@ -115,7 +115,7 @@
     <!-- 2. YOUR EXPERIENCE -->
     <div class="border border-slate-900 mb-3">
         <div class="bg-slate-900 text-white px-2.5 py-1 font-bold text-[10px] uppercase tracking-wider flex justify-between">
-            <span>2. YOUR EXPERIENCE</span>
+            <span>{{ frontend_content('form_sections.customer_feedback.sec2', '2. YOUR EXPERIENCE', $reportCompanyId) }}</span>
             <span class="text-[9px] font-normal lowercase tracking-normal">Please rate each item from 1 to 5: 1 = Very Poor &bull; 2 = Poor &bull; 3 = Satisfactory &bull; 4 = Good &bull; 5 = Excellent</span>
         </div>
         <table class="w-full border-collapse text-[10px]">
@@ -169,7 +169,7 @@
         <div class="border border-slate-900 flex flex-col justify-between">
             <div>
                 <div class="bg-slate-900 text-white px-2 py-1 font-bold text-[10px] uppercase tracking-wider">
-                    3. SOLAR SYSTEM FEEDBACK
+                    {{ frontend_content('form_sections.customer_feedback.sec3', '3. SOLAR SYSTEM FEEDBACK', $reportCompanyId) }}
                 </div>
                 <div class="p-2 space-y-2 text-[10px]">
                     <div>
@@ -244,7 +244,7 @@
         <div class="border border-slate-900 flex flex-col justify-between">
             <div>
                 <div class="bg-slate-900 text-white px-2 py-1 font-bold text-[10px] uppercase tracking-wider">
-                    4. SERVICE / COMPLAINT FEEDBACK
+                    {{ frontend_content('form_sections.customer_feedback.sec4', '4. SERVICE / COMPLAINT FEEDBACK', $reportCompanyId) }}
                 </div>
                 <div class="p-2 space-y-2 text-[10px]">
                     <div>
@@ -337,7 +337,7 @@
     <!-- 5. CUSTOMER COMMENTS & SUGGESTIONS -->
     <div class="border border-slate-900 mb-3">
         <div class="bg-slate-900 text-white px-2.5 py-1 font-bold text-[10px] uppercase tracking-wider">
-            5. CUSTOMER COMMENTS & SUGGESTIONS
+            {{ frontend_content('form_sections.customer_feedback.sec5', '5. CUSTOMER COMMENTS & SUGGESTIONS', $reportCompanyId) }}
         </div>
         <div class="p-2 space-y-2 text-[10px]">
             <div>
@@ -370,7 +370,7 @@
     <!-- 6. OVERALL RATING & RECOMMENDATION -->
     <div class="border border-slate-900 mb-3">
         <div class="bg-slate-900 text-white px-2.5 py-1 font-bold text-[10px] uppercase tracking-wider">
-            6. OVERALL RATING & RECOMMENDATION
+            {{ frontend_content('form_sections.customer_feedback.sec6', '6. OVERALL RATING & RECOMMENDATION', $reportCompanyId) }}
         </div>
         <div class="p-2.5 space-y-2 text-[10px]">
             <div class="flex items-center gap-6">
@@ -417,7 +417,7 @@
     <!-- 7. CUSTOMER CONFIRMATION -->
     <div class="border border-slate-900 mb-3">
         <div class="bg-slate-900 text-white px-2.5 py-1 font-bold text-[10px] uppercase tracking-wider">
-            7. CUSTOMER CONFIRMATION
+            {{ frontend_content('form_sections.customer_feedback.sec7', '7. CUSTOMER CONFIRMATION', $reportCompanyId) }}
         </div>
         <div class="p-2.5 text-[10px]">
             <p class="italic text-slate-700 leading-normal mb-3">
@@ -458,7 +458,7 @@
     @if(print_enabled('customer_feedback', 'signatures', $reportCompanyId))
     <!-- FOR OFFICE USE -->
     <div class="border-2 border-slate-900 p-2.5 text-[10px] bg-slate-50/50">
-        <span class="font-extrabold uppercase text-[10px] text-slate-900 block mb-1">FOR OFFICE USE</span>
+        <span class="font-extrabold uppercase text-[10px] text-slate-900 block mb-1">{{ frontend_content('form_sections.customer_feedback.office_use', 'FOR OFFICE USE', $reportCompanyId) }}</span>
         <div class="grid grid-cols-4 gap-2 items-center">
             <div>
                 <span class="text-slate-500 font-semibold block text-[9px]">Feedback reviewed by:</span>

@@ -42,7 +42,7 @@
         <!-- Customer & Service Header -->
         <div class="grid grid-cols-2 gap-4 text-xs">
             <div class="border border-slate-300 p-2.5 rounded bg-slate-50/50">
-                <strong class="block uppercase font-bold text-[10px] text-slate-500 mb-1">Customer Name & Address</strong>
+                <strong class="block uppercase font-bold text-[10px] text-slate-500 mb-1">{{ frontend_content('form_sections.service_report.customer_address', 'Customer Name & Address', $reportCompanyId) }}</strong>
                 <p class="font-bold text-sm text-slate-900">{{ $report->customer?->name ?? 'Internal / General Operations' }}</p>
                 <p class="text-slate-700 mt-0.5">{{ $report->site?->name ?? 'General Site' }}</p>
                 <p class="text-slate-600 text-[11px]">{{ $report->site?->address ?? '' }}</p>
@@ -53,19 +53,19 @@
 
             <div class="border border-slate-300 p-2.5 rounded bg-slate-50/50 space-y-1">
                 <div class="flex justify-between">
-                    <span class="text-slate-500 font-semibold">Service Date & Time:</span>
+                    <span class="text-slate-500 font-semibold">{{ frontend_content('form_sections.service_report.service_date_time', 'Service Date & Time', $reportCompanyId) }}:</span>
                     <strong class="text-slate-900">{{ $sections['customer_details']['service_date'] ?? '—' }} {{ $sections['customer_details']['service_time'] ?? '' }}</strong>
                 </div>
                 <div class="flex justify-between">
-                    <span class="text-slate-500 font-semibold">System Capacity Installed:</span>
+                    <span class="text-slate-500 font-semibold">{{ frontend_content('form_sections.service_report.system_capacity', 'System Capacity Installed', $reportCompanyId) }}:</span>
                     <strong class="text-slate-900">{{ $sections['system_details']['system_capacity'] ?? '—' }}</strong>
                 </div>
                 <div class="flex justify-between">
-                    <span class="text-slate-500 font-semibold">Date of Installation:</span>
+                    <span class="text-slate-500 font-semibold">{{ frontend_content('form_sections.service_report.installation_date', 'Date of Installation', $reportCompanyId) }}:</span>
                     <span class="text-slate-900">{{ $sections['system_details']['date_of_installation'] ?? '—' }}</span>
                 </div>
                 <div class="flex justify-between">
-                    <span class="text-slate-500 font-semibold">Contact Phones:</span>
+                    <span class="text-slate-500 font-semibold">{{ frontend_content('form_sections.service_report.contact_phones', 'Contact Phones', $reportCompanyId) }}:</span>
                     <span class="text-slate-900">{{ $sections['customer_details']['phone_head'] ?? '' }} / {{ $sections['customer_details']['phone_incharge'] ?? '' }}</span>
                 </div>
             </div>
@@ -76,7 +76,7 @@
     <!-- TEST CONDUCTED -->
     <div class="border border-slate-900 mb-4">
         <div class="bg-slate-900 text-white px-3 py-1 font-bold text-xs uppercase tracking-wider">
-            Test Conducted & Inspection Details
+            {{ frontend_content('form_sections.service_report.test_conducted_banner', 'Test Conducted & Inspection Details', $reportCompanyId) }}
         </div>
 
         <div class="p-3 space-y-3">

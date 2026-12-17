@@ -71,14 +71,14 @@
     <!-- COMMISSIONING SPECIFICATIONS & CHECKS -->
     <div class="border border-slate-900 mb-4">
         <div class="bg-slate-900 text-white px-3 py-1 font-bold text-xs uppercase tracking-wider">
-            Plant / system Installation & Commisioning
+            {{ frontend_content('form_sections.installation_commissioning.banner', 'Plant / system Installation & Commisioning', $reportCompanyId) }}
         </div>
 
         <div class="p-3 space-y-3">
             <!-- 1. PCU Inverter Operating Parameters -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    1. Power Conditioning Unit (PCU / Inverter)
+                    1. {{ frontend_content('form_sections.installation_commissioning.pcu', 'Power Conditioning Unit (PCU / Inverter)', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-4 gap-2 mb-2 text-[11px]">
                     <div><span class="text-slate-500 block text-[9px] uppercase">Model & Type</span> <strong>{{ $sections['pcu_installation']['pcu_make_model'] ?? '—' }}</strong></div>
@@ -104,7 +104,7 @@
             <!-- 2. Battery Bank Installation -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    2. Battery Bank Installation & Stands
+                    2. {{ frontend_content('form_sections.installation_commissioning.battery', 'Battery Bank Installation & Stands', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-6 gap-2 text-[10px]">
                     <div><span class="text-slate-500 block text-[9px]">Battery Type:</span> {{ $sections['battery_installation']['battery_type'] ?? '—' }}</div>
@@ -119,7 +119,7 @@
             <!-- 3. 9-Point Commissioning Checklist -->
             <div>
                 <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1 mb-1.5">
-                    3. 9-Point Commissioning Verification Matrix
+                    3. {{ frontend_content('form_sections.installation_commissioning.checklist', '9-Point Commissioning Verification Matrix', $reportCompanyId) }}
                 </h3>
                 <div class="grid grid-cols-3 gap-2 text-[10px]">
                     @php

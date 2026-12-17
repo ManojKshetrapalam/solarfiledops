@@ -356,6 +356,27 @@ class FrontendContentManagerTest extends TestCase
         $hiddenJobResponse = $this->actingAs($superAdmin)->get(route('admin.reports.print', $report->id));
         $hiddenJobResponse->assertStatus(200);
         $hiddenJobResponse->assertDontSee('NO: TST-PRT-0001');
+
+        // Disable footer (Report Footer & Timestamp) and verify approved_at timestamp is hidden
+        $report->update(['status' => 'approved', 'approved_at' => '2026-12-17 13:38:00']);
+        $this->actingAs($superAdmin)->post(route('cms.print.update'), [
+            'company_id' => 'global',
+            'template_slug' => 'global',
+            'sections' => [
+                'logo' => '1',
+                'job_number' => '1',
+                'header_contact' => '1',
+                'customer_details' => '1',
+                'photos' => '1',
+                'signatures' => '1',
+            ],
+        ])->assertRedirect();
+
+        $this->assertFalse(print_enabled('service_report', 'footer', $company->id));
+        $this->actingAs($superAdmin)
+            ->get(route('admin.reports.print', $report->id))
+            ->assertOk()
+            ->assertDontSee('17 Dec 2026, 01:38 PM');
     }
 
     public function test_cms_wording_change_updates_both_new_forms_and_previous_reports(): void

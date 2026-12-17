@@ -200,7 +200,9 @@
                     <div class="border border-slate-200 p-1 rounded text-center">
                         <img src="{{ $photo->url }}" alt="Evidence" class="w-full h-24 object-cover rounded mb-1">
                         <span class="font-bold text-[9px] uppercase block truncate">{{ str_replace('_', ' ', $photo->section_key) }}</span>
-                        <span class="text-[8px] text-slate-500">{{ $photo->captured_at?->format('d M Y, h:i A') }}</span>
+                        @if(print_enabled('site_inspection', 'footer', $reportCompanyId))
+                            <span class="text-[8px] text-slate-500">{{ $photo->captured_at?->format('d M Y, h:i A') }}</span>
+                        @endif
                     </div>
                 @endforeach
             </div>
@@ -243,7 +245,9 @@
             <div class="my-auto">
                 <p class="font-bold text-sm text-slate-900">{{ $report->reviewer?->name ?? 'Design Head' }}</p>
                 <p class="text-[10px] text-emerald-700 font-semibold">{{ $report->isApproved() ? 'STATUS: APPROVED' : 'STATUS: ' . strtoupper($report->status) }}</p>
-                <p class="text-[9px] text-slate-400">{{ $report->approved_at?->format('d M Y, h:i A') }}</p>
+                @if(print_enabled('site_inspection', 'footer', $reportCompanyId))
+                    <p class="text-[9px] text-slate-400">{{ $report->approved_at?->format('d M Y, h:i A') }}</p>
+                @endif
             </div>
             <span class="text-[9px] text-slate-400 border-t pt-0.5">Projects Director</span>
         </div>

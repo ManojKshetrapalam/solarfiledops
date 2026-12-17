@@ -464,10 +464,12 @@
                 <span class="text-slate-500 font-semibold block text-[9px]">Feedback reviewed by:</span>
                 <strong class="text-slate-900">{{ $report->reviewer?->name ?? 'Operations Admin' }}</strong>
             </div>
+            @if(print_enabled('customer_feedback', 'footer', $reportCompanyId))
             <div>
                 <span class="text-slate-500 font-semibold block text-[9px]">Date:</span>
                 <span class="text-slate-900 font-medium">{{ $report->reviewed_at ? $report->reviewed_at->format('d/m/Y') : now()->format('d/m/Y') }}</span>
             </div>
+            @endif
             <div>
                 <span class="text-slate-500 font-semibold block text-[9px]">Action required:</span>
                 @php $actReq = !empty($sections['service_complaint_feedback']['work_pending']) && $sections['service_complaint_feedback']['work_pending'] !== 'NO'; @endphp

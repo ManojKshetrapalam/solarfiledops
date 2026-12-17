@@ -142,8 +142,8 @@
                     <div><span class="text-slate-500 block text-[10px]">Capacity:</span> <strong>{{ $sections['battery_inspection']['battery_capacity'] ?? '—' }}</strong></div>
                     <div><span class="text-slate-500 block text-[10px]">No of Batteries:</span> <strong>{{ $sections['battery_inspection']['number_of_batteries'] ?? '—' }}</strong></div>
                     <div><span class="text-slate-500 block text-[10px]">Voltage:</span> <strong>{{ $sections['battery_inspection']['battery_voltage'] ?? '—' }} V</strong></div>
-                    <div><span class="text-slate-500 block text-[10px]">Water Before:</span> {{ $sections['battery_inspection']['distilled_water_before'] ?? '—' }}</div>
-                    <div><span class="text-slate-500 block text-[10px]">Water After:</span> {{ $sections['battery_inspection']['distilled_water_after'] ?? '—' }}</div>
+                    <div><span class="text-slate-500 block text-[10px]">{{ frontend_content('form_labels.service_report.water_before', 'Water Before', $reportCompanyId) }}:</span> {{ $sections['battery_inspection']['distilled_water_before'] ?? '—' }}</div>
+                    <div><span class="text-slate-500 block text-[10px]">{{ frontend_content('form_labels.service_report.water_after', 'Water After', $reportCompanyId) }}:</span> {{ $sections['battery_inspection']['distilled_water_after'] ?? '—' }}</div>
                     <div><span class="text-slate-500 block text-[10px]">Connectors:</span> {{ $sections['battery_inspection']['battery_connectors'] ?? '—' }}</div>
                 </div>
             </div>

@@ -136,6 +136,8 @@ class FrontendContentSeeder extends Seeder
             ['key' => 'form_sections.service_report.system_capacity', 'category' => 'form_labels', 'default_value' => 'System Capacity Installed'],
             ['key' => 'form_sections.service_report.installation_date', 'category' => 'form_labels', 'default_value' => 'Date of Installation'],
             ['key' => 'form_sections.service_report.contact_phones', 'category' => 'form_labels', 'default_value' => 'Contact Phones'],
+            ['key' => 'form_labels.service_report.water_before', 'category' => 'form_labels', 'default_value' => 'Water Before (L)'],
+            ['key' => 'form_labels.service_report.water_after', 'category' => 'form_labels', 'default_value' => 'Water After (L)'],
 
             // Installation Structure
             ['key' => 'form_sections.installation_structure.banner', 'category' => 'form_sections', 'default_value' => 'Structure & Module Mounting Specifications'],
